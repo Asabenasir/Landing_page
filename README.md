@@ -1,6 +1,6 @@
-# Asabe Nasir Professional Website
+# Asabe Nasir Professional Landing Page
 
-A personal-brand website for two primary service pillars: Software and Technology, and Finance and Business Management. Data analytics and business intelligence connect the two.
+A personal-brand page for two primary service pillars: Software and Technology, and Finance and Business Management. Data analytics and business intelligence connect the two.
 
 ## Project status
 
