@@ -1,0 +1,663 @@
+
+/* =========================================================
+   ASABE NASIR - GLOBAL DESIGN SYSTEM
+   Version 2.1
+   Midnight and Copper
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. DESIGN TOKENS
+   --------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  /* Brand colours */
+
+  --color-background: #0C171B;
+  --color-surface: #13242A;
+  --color-surface-raised: #172C32;
+  --color-surface-soft: #13242A;
+  --color-footer: #080F12;
+
+  --color-border: #244047;
+
+  --color-heading: #EAF0EE;
+  --color-text: #EAF0EE;
+  --color-text-muted: #9FB3B3;
+
+  /* Single brand accent */
+
+  --color-accent: #E08A4B;
+  --color-accent-hover: #F0A06A;
+  --color-on-accent: #0C171B;
+
+  --color-focus: #F0A06A;
+
+  /* Compatibility aliases */
+
+  --color-evergreen: #0C171B;
+  --color-navy: #080F12;
+  --color-teal: var(--color-accent);
+  --color-teal-dark: var(--color-accent-hover);
+  --color-accent-strong: var(--color-accent-hover);
+  --color-accent-text: var(--color-accent);
+
+  /* Typography */
+
+  --font-display:
+    "Manrope",
+    Arial,
+    sans-serif;
+
+  --font-body:
+    "Manrope",
+    Arial,
+    sans-serif;
+
+  --font-mono:
+    "IBM Plex Mono",
+    monospace;
+
+  /* Type scale */
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+
+  --heading-xl: clamp(3rem, 6.3vw, 5.8rem);
+  --heading-lg: clamp(2.25rem, 4.2vw, 3.75rem);
+  --heading-md: clamp(1.4rem, 2vw, 1.65rem);
+
+  /* Layout */
+
+  --container-width: 1280px;
+  --page-gutter: clamp(20px, 5vw, 64px);
+
+  --grid-columns: 12;
+  --grid-gap: clamp(16px, 2.2vw, 32px);
+
+  /* Golden ratio */
+
+  --golden-major: 1.618;
+  --golden-minor: 0.618;
+
+  /* Spacing */
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+
+  /* Shapes */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Motion */
+
+  --transition-fast: 160ms ease;
+  --transition-normal: 240ms ease;
+
+  /* Base appearance */
+
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ---------------------------------------------------------
+   2. RESET AND BASE ELEMENTS
+   --------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.7;
+
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+p {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+::selection {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+
+/* ---------------------------------------------------------
+   3. TYPOGRAPHY HIERARCHY
+   --------------------------------------------------------- */
+
+/* Main headings */
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  color: var(--color-heading);
+
+  text-wrap: balance;
+}
+
+/* Primary headline */
+
+h1 {
+  font-size: var(--heading-xl);
+  font-weight: 700;
+
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+/* Section headings */
+
+h2 {
+  font-size: var(--heading-lg);
+  font-weight: 700;
+
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+/* Subheadings */
+
+h3,
+h4 {
+  font-family: var(--font-body);
+  color: var(--color-heading);
+
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: var(--heading-md);
+}
+
+h4 {
+  font-size: 1.125rem;
+}
+
+small {
+  font-size: var(--text-sm);
+}
+
+
+/* Section labels */
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: var(--color-accent);
+}
+
+
+/* Optional typography utilities */
+
+.text-display {
+  font-family: var(--font-display);
+}
+
+.text-body {
+  font-family: var(--font-body);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+}
+
+
+/* ---------------------------------------------------------
+   4. CONTAINERS AND SECTIONS
+   --------------------------------------------------------- */
+
+.container {
+  width: min(
+    calc(100% - var(--page-gutter) * 2),
+    var(--container-width)
+  );
+
+  margin-inline: auto;
+}
+
+.container--wide {
+  max-width: 1440px;
+}
+
+.container--narrow {
+  max-width: 760px;
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(76px, 9vw, 128px);
+}
+
+/* Secondary slate-teal section */
+
+.section--soft {
+  background: var(--color-surface);
+}
+
+.section--surface {
+  background: var(--color-surface-raised);
+}
+
+/* Dark footer or feature section */
+
+.section--dark {
+  color: var(--color-heading);
+  background: var(--color-footer);
+}
+
+.section--dark h1,
+.section--dark h2,
+.section--dark h3,
+.section--dark h4 {
+  color: var(--color-heading);
+}
+
+.section--dark p {
+  color: var(--color-text-muted);
+}
+
+.section--dark .eyebrow {
+  color: var(--color-accent);
+}
+
+.section-intro {
+  max-width: 760px;
+  margin-bottom: var(--space-5);
+}
+
+.section-intro p {
+  font-size: var(--text-lg);
+  line-height: 1.8;
+}
+
+
+/* ---------------------------------------------------------
+   5. RESPONSIVE GRID SYSTEM
+   --------------------------------------------------------- */
+
+/* Desktop: 12-column grid */
+
+.grid-12 {
+  display: grid;
+
+  grid-template-columns:
+    repeat(12, minmax(0, 1fr));
+
+  gap: var(--grid-gap);
+}
+
+.grid-12 > * {
+  min-width: 0;
+}
+
+
+/* Column spans */
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.span-3 {
+  grid-column: span 3;
+}
+
+.span-4 {
+  grid-column: span 4;
+}
+
+.span-5 {
+  grid-column: span 5;
+}
+
+.span-6 {
+  grid-column: span 6;
+}
+
+.span-7 {
+  grid-column: span 7;
+}
+
+.span-8 {
+  grid-column: span 8;
+}
+
+.span-9 {
+  grid-column: span 9;
+}
+
+.span-10 {
+  grid-column: span 10;
+}
+
+.span-12 {
+  grid-column: span 12;
+}
+
+
+/* Deliberate grid offsets */
+
+.offset-1 {
+  grid-column-start: 2;
+}
+
+.offset-2 {
+  grid-column-start: 3;
+}
+
+
+/* Golden-ratio compositions */
+
+.golden-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.618fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.golden-grid--reverse {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.618fr);
+}
+
+
+/* ---------------------------------------------------------
+   6. BUTTON SYSTEM
+   --------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  min-height: 50px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.85rem 1.5rem;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+
+  text-decoration: none;
+  text-align: center;
+
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Primary action */
+
+.button--primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.button--primary:hover {
+  color: var(--color-on-accent);
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+
+/* Secondary action */
+
+.button--secondary {
+  color: var(--color-heading);
+  background: transparent;
+
+  border-color: var(--color-border);
+}
+
+.button--secondary:hover {
+  color: var(--color-heading);
+  background: var(--color-surface-raised);
+
+  border-color: var(--color-text-muted);
+}
+
+
+/* Text action */
+
+.button--text {
+  min-height: auto;
+  padding: 0;
+
+  color: var(--color-accent);
+  background: transparent;
+
+  border: 0;
+}
+
+
+/* ---------------------------------------------------------
+   7. ACCESSIBILITY AND INTERACTION
+   --------------------------------------------------------- */
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+
+  box-shadow: 0 0 0 2px var(--color-background);
+}
+
+
+/* Skip navigation link */
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+
+  padding: 0.75rem 1rem;
+
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* ---------------------------------------------------------
+   8. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+/* Tablet */
+
+@media (max-width: 800px) {
+  .golden-grid,
+  .golden-grid--reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-12 {
+    grid-template-columns:
+      repeat(6, minmax(0, 1fr));
+  }
+
+  .span-7,
+  .span-8,
+  .span-9,
+  .span-10 {
+    grid-column: span 6;
+  }
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  :root {
+    --page-gutter: 24px;
+    --grid-gap: 16px;
+  }
+
+  .grid-12 {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .span-5,
+  .span-6,
+  .span-7,
+  .span-8,
+  .span-9,
+  .span-10,
+  .span-12 {
+    grid-column: 1 / -1;
+  }
+
+  .offset-1,
+  .offset-2 {
+    grid-column-start: auto;
+  }
+}
+
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 20px;
+  }
+
+  .button {
+    min-height: 48px;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   9. REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    transition-duration: 0.01ms !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

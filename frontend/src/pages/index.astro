@@ -1,0 +1,1256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <Header />
+
+  <main id="main-content" class="portfolio-page">
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="hero-section">
+      <div class="page-container hero-grid">
+
+        <div class="hero-copy">
+          <h1>
+            Hi, I'm
+            <span>Asabe Nasir</span>
+          </h1>
+
+          <p class="hero-tagline">
+            Backend Engineer | Software Developer | Business Solutions
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="button-primary">
+              Explore my work
+            </a>
+
+            <a href="#contact" class="button-primary">
+              Discuss a project
+            </a>
+          </div>
+        </div>
+
+        <!-- HERO VISUALS -->
+
+        <div class="hero-visual">
+
+          <div class="hero-lightbulb">
+            <img
+              src="/images/lightbulb.png"
+              alt="Lightbulb illustration representing ideas and innovation"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="hero-portrait">
+            <img
+              src="/images/Asabe.jpeg"
+              alt="Portrait of Asabe Nasir"
+              fetchpriority="high"
+            />
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================
+         SELECTED PROJECTS
+    ====================================== -->
+
+    <section
+      id="work"
+      class="projects-section page-section"
+      aria-labelledby="projects-title"
+    >
+      <div class="page-container">
+
+        <h2 id="projects-title" class="section-heading">
+          Selected <span>Projects</span>
+        </h2>
+
+        <div class="projects-grid">
+
+          <!-- NIGALERT -->
+
+          <article class="project-card">
+
+            <div class="project-image">
+              <img
+                src="/images/nigalert-preview.webp"
+                alt="NigAlert emergency alert platform"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-content">
+              <h3>NigAlert</h3>
+
+              <p>
+                A platform designed to enable authorised
+                organisations to publish verified emergency
+                alerts to affected communities in Nigeria.
+              </p>
+
+              <a
+                href="https://github.com/NigAlert/nigalert-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-button"
+              >
+                View Project
+              </a>
+            </div>
+
+          </article>
+
+
+          <!-- THOUGHTSHARE -->
+
+          <article class="project-card">
+
+            <div class="project-image">
+              <img
+                src="/images/thoughtshare-preview.jpg"
+                alt="ThoughtShare knowledge-sharing platform"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-content">
+              <h3>ThoughtShare-Dev</h3>
+
+              <p>
+                A collaborative software platform designed
+                to support knowledge exchange and shared
+                digital resources.
+              </p>
+
+              <a
+                href="https://github.com/ThoughtShare-Dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-button"
+              >
+                View Project
+              </a>
+            </div>
+
+          </article>
+
+
+          <!-- MGNREGA -->
+
+          <article class="project-card">
+
+            <div class="project-image">
+              <img
+                src="/images/mgnrega-analysis.webp"
+                alt="MGNREGA analysis and findings presentation"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-content">
+              <h3>MGNREGA Analysis</h3>
+
+              <p>
+                An analysis of India's rural employment programme,
+                examining implementation and performance data
+                to identify key trends, assess outcomes and
+                uncover insights. The findings are presented
+                through data visualisations and a structured
+                presentation.
+              </p>
+
+              <a
+                href="https://drive.google.com/drive/folders/18imd8n1MAH5-fL3kkPYWYPHGuaVet6gY"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-button"
+              >
+                View Project
+              </a>
+            </div>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================
+         SKILLS
+    ====================================== -->
+
+    <section
+      id="services"
+      class="skills-section page-section"
+      aria-labelledby="skills-title"
+    >
+      <div class="page-container">
+
+        <h2 id="skills-title" class="section-heading skills-heading">
+          Skills
+        </h2>
+
+        <div class="skills-grid">
+
+          <!-- BACKEND DEVELOPMENT -->
+
+          <article class="skill-card">
+            <div class="skill-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m8 17-5-5 5-5"/>
+                <path d="m16 7 5 5-5 5"/>
+                <path d="m14 4-4 16"/>
+              </svg>
+            </div>
+
+            <h3>Backend Development</h3>
+
+            <p>
+              Node.js, Express.js, REST APIs and authentication
+            </p>
+          </article>
+
+
+          <!-- SOFTWARE DEVELOPMENT -->
+
+          <article class="skill-card">
+            <div class="skill-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m8 8-4 4 4 4"/>
+                <path d="m16 8 4 4-4 4"/>
+                <path d="m14 5-4 14"/>
+              </svg>
+            </div>
+
+            <h3>Software Development</h3>
+
+            <p>
+              JavaScript and Python, modular, maintainable applications
+            </p>
+          </article>
+
+
+          <!-- DATABASE MANAGEMENT -->
+
+          <article class="skill-card">
+            <div class="skill-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
+                <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+                <path d="M4 5c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+              </svg>
+            </div>
+
+            <h3>Database Management</h3>
+
+            <p>
+              PostgreSQL, MySQL and Prisma
+            </p>
+          </article>
+
+
+          <!-- BUSINESS SOLUTIONS -->
+
+          <article class="skill-card">
+            <div class="skill-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="7" width="18" height="13" rx="2"/>
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <path d="M3 12h18"/>
+                <path d="M10 12v2h4v-2"/>
+              </svg>
+            </div>
+
+            <h3>Business Solutions</h3>
+
+            <p>
+              Turning business requirements into practical digital solutions
+            </p>
+          </article>
+
+        </div>
+
+
+        <!-- TECHNOLOGIES & TOOLS -->
+
+        <div class="technology-stack">
+
+          <h3>TECHNOLOGIES &amp; TOOLS</h3>
+
+          <div class="stack-tags">
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>Node.js</span>
+            <span>Express.js</span>
+            <span>PostgreSQL</span>
+            <span>MySQL</span>
+            <span>Prisma</span>
+            <span>REST APIs</span>
+            <span>JWT</span>
+            <span>Git &amp; GitHub</span>
+            <span>Docker</span>
+            <span>Postman</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================
+         ABOUT ME
+    ====================================== -->
+
+    <section
+      id="about"
+      class="about-section page-section"
+      aria-labelledby="about-title"
+    >
+      <div class="page-container">
+
+        <h2 id="about-title" class="section-heading">
+          About <span>Me</span>
+        </h2>
+
+        <div class="about-content">
+          <p>
+            Technology matters most when it solves a real problem.
+            I design APIs, manage database systems, and turn
+            business requirements into practical software,
+            creating reliable systems with lasting value.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================
+         GET IN TOUCH
+    ====================================== -->
+
+    <section
+      id="contact"
+      class="contact-section"
+      aria-labelledby="contact-title"
+    >
+      <div class="contact-overlay">
+
+        <div class="contact-container">
+
+          <h2 id="contact-title">
+            Get in <span>Touch</span>
+          </h2>
+
+          <p class="contact-subtitle">
+            Let's discuss your project
+          </p>
+
+          <!-- CONTACT FORM -->
+
+          <form
+            class="contact-form"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+          >
+
+            <label class="sr-only" for="contact-name">
+              Name
+            </label>
+
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="Name"
+              autocomplete="name"
+              required
+            />
+
+            <label class="sr-only" for="contact-email">
+              Email
+            </label>
+
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="Email"
+              autocomplete="email"
+              required
+            />
+
+            <label class="sr-only" for="contact-subject">
+              Subject
+            </label>
+
+            <input
+              type="text"
+              id="contact-subject"
+              name="subject"
+              placeholder="Subject"
+              required
+            />
+
+            <label class="sr-only" for="contact-message">
+              Message
+            </label>
+
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="5"
+              placeholder="Message"
+              required
+            ></textarea>
+
+            <button type="submit" class="contact-submit">
+              Send Message
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+
+</BaseLayout>
+
+
+<style>
+
+/* =====================================
+   FONTS
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+/* =====================================
+   COLOUR SYSTEM
+===================================== */
+
+.portfolio-page {
+  --page-bg: #1c2530;
+  --page-panel: #1d3037;
+  --page-panel-light: #263b43;
+
+  --page-gold: #e89a55;
+  --page-gold-light: #f0ad6d;
+
+  --page-text: #f5f2ef;
+  --page-muted: #c0ccd0;
+
+  --page-border: rgba(100,160,160,0.17);
+
+  color: var(--page-text);
+  background: var(--page-bg);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.page-container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.page-section {
+  padding-block: clamp(70px, 8vw, 110px);
+}
+
+.portfolio-page h1,
+.portfolio-page h2,
+.portfolio-page h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero-section {
+  position: relative;
+  min-height: 390px;
+  padding-block: 65px 75px;
+  display: flex;
+  align-items: center;
+  background: var(--page-bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.hero-copy h1 span {
+  display: block;
+  margin-top: 2px;
+  color: var(--page-gold);
+}
+
+.hero-tagline {
+  margin-top: 14px;
+  color: var(--page-text);
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.78rem, 1.2vw, 0.95rem);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  color: #17212c;
+  background: var(--page-gold);
+  border-radius: 5px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.button-primary:hover {
+  background: var(--page-gold-light);
+  transform: translateY(-2px);
+}
+
+
+/* =====================================
+   HERO VISUALS
+===================================== */
+
+/* Extend the visual area towards the right edge. */
+
+.hero-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 165px;
+  align-items: center;
+  gap: 18px;
+
+  width: calc(100% + max(24px, (100vw - 1160px) / 2));
+  margin-right: calc(-1 * max(24px, (100vw - 1160px) / 2));
+
+  padding-right: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 350px;
+}
+
+/* Lightbulb without a circle or visible frame. */
+
+.hero-lightbulb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+
+.hero-lightbulb img {
+  display: block;
+  width: 100%;
+  max-width: 310px;
+  max-height: 330px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 0 22px rgba(232,154,85,0.35));
+}
+
+/* Personal photograph aligned to the right edge. */
+
+.hero-portrait {
+  position: relative;
+  justify-self: end;
+  align-self: center;
+
+  width: 165px;
+  height: 345px;
+
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.section-heading {
+  margin: 0 0 25px;
+  color: var(--page-text);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 700;
+}
+
+.section-heading span {
+  color: var(--page-gold);
+}
+
+
+/* =====================================
+   PROJECTS
+===================================== */
+
+.projects-section {
+  background: var(--page-bg);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+
+  background: var(--page-panel);
+  border: 1px solid var(--page-border);
+  border-radius: 9px;
+
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232,154,85,0.5);
+}
+
+.project-image {
+  width: 100%;
+  height: 175px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  background: #17252c;
+}
+
+.project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 15px 16px 17px;
+  text-align: center;
+}
+
+.project-content h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.project-content p {
+  margin-top: 8px;
+  color: var(--page-muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.project-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 12px;
+  padding: 9px 17px;
+
+  color: #17212c;
+  background: var(--page-gold);
+  border-radius: 5px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: background 180ms ease;
+}
+
+.project-button:hover {
+  background: var(--page-gold-light);
+}
+
+
+/* =====================================
+   SKILLS
+===================================== */
+
+.skills-section {
+  background: var(--page-bg);
+}
+
+.skills-heading {
+  color: var(--page-gold);
+  margin-bottom: 25px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.skill-card {
+  min-width: 0;
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 22px 13px;
+  text-align: center;
+
+  background: var(--page-panel);
+  border: 1px solid var(--page-border);
+  border-radius: 9px;
+
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232,154,85,0.5);
+}
+
+.skill-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  color: var(--page-gold);
+}
+
+.skill-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.skill-card h3 {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.skill-card p {
+  margin-top: 12px;
+  color: var(--page-muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+
+/* =====================================
+   TECHNOLOGIES & TOOLS
+===================================== */
+
+.technology-stack {
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 1px solid var(--page-border);
+}
+
+.technology-stack h3 {
+  margin-bottom: 22px;
+  color: var(--page-gold);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.stack-tags span {
+  display: inline-flex;
+  padding: 8px 13px;
+
+  color: var(--page-muted);
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--page-border);
+  border-radius: 5px;
+
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+
+/* =====================================
+   ABOUT ME
+===================================== */
+
+.about-section {
+  background: var(--page-bg);
+  text-align: center;
+}
+
+.about-section .section-heading {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.about-content p {
+  color: var(--page-muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+
+
+/* =====================================
+   CONTACT SECTION
+===================================== */
+
+.contact-section {
+  position: relative;
+  padding: 55px 20px 65px;
+  background-color: var(--page-bg);
+
+  background-image:
+    linear-gradient(
+      rgba(12,19,27,0.82),
+      rgba(12,19,27,0.87)
+    ),
+    url('/images/workspace-background.jpg');
+
+  background-size: cover;
+  background-position: center 55%;
+  background-repeat: no-repeat;
+}
+
+.contact-overlay {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-container {
+  width: min(100%, 460px);
+  text-align: center;
+}
+
+.contact-container h2 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+.contact-container h2 span {
+  color: var(--page-gold);
+}
+
+.contact-subtitle {
+  margin-top: 8px;
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+
+/* =====================================
+   CONTACT FORM
+===================================== */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  margin-top: 27px;
+  padding: 15px 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+
+  color: #f4f3ee;
+  background: rgba(48, 70, 91, 0.55);
+  backdrop-filter: blur(4px);
+
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 5px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  opacity: 1;
+}
+
+.contact-form input {
+  min-height: 43px;
+}
+
+.contact-form textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #e0e6ec;
+  opacity: 0.9;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--page-gold);
+  border-color: var(--page-gold);
+}
+
+.contact-submit {
+  display: block;
+  width: 100%;
+  min-height: 43px;
+
+  margin-top: 2px;
+  padding: 11px 16px;
+
+  color: #17212c;
+  background: var(--page-gold);
+
+  border: none;
+  border-radius: 5px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.contact-submit:hover {
+  background: var(--page-gold-light);
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+
+  .hero-grid {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 20px;
+  }
+
+  .hero-visual {
+    grid-template-columns: minmax(0, 1fr) 145px;
+  }
+
+  .hero-portrait {
+    width: 145px;
+    height: 310px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .page-container {
+    width: min(100% - 36px, 540px);
+  }
+
+  .page-section {
+    padding-block: 65px;
+  }
+
+  .hero-section {
+    padding-block: 65px 45px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.8rem, 11vw, 3.8rem);
+  }
+
+  .hero-tagline {
+    font-size: 0.8rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .button-primary {
+    width: 100%;
+  }
+
+  /* Portrait stays at the right side on mobile too. */
+
+  .hero-visual {
+    width: calc(100% + 18px);
+    margin-right: -18px;
+    padding-right: 0;
+
+    grid-template-columns: minmax(0, 1fr) minmax(105px, 32%);
+    gap: 12px;
+
+    min-height: 265px;
+  }
+
+  .hero-lightbulb img {
+    max-width: 260px;
+    max-height: 265px;
+  }
+
+  .hero-portrait {
+    width: 100%;
+    max-width: 145px;
+    height: 265px;
+    justify-self: end;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image {
+    height: 220px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .skill-card {
+    min-height: 185px;
+    padding: 18px 10px;
+  }
+
+  .skill-card h3 {
+    font-size: 0.85rem;
+  }
+
+  .skill-card p {
+    font-size: 0.68rem;
+  }
+
+  .technology-stack {
+    margin-top: 40px;
+  }
+
+  .stack-tags {
+    gap: 8px;
+  }
+
+  .stack-tags span {
+    padding: 7px 10px;
+    font-size: 0.67rem;
+  }
+
+  .about-content p {
+    font-size: 0.85rem;
+  }
+
+  .contact-section {
+    padding-block: 50px;
+    background-position: center 55%;
+  }
+
+  .contact-form {
+    padding-inline: 5px;
+  }
+
+}
+
+
+@media (max-width: 380px) {
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    min-height: 155px;
+  }
+
+}
+
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .portfolio-page *,
+  .portfolio-page *::before,
+  .portfolio-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+
+</style>
