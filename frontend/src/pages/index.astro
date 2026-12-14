@@ -44,21 +44,13 @@ const turnstileSiteKey =
           </div>
         </div>
 
-        <!-- HERO VISUALS -->
+        <!-- HERO PORTRAIT -->
 
         <div class="hero-visual">
 
-          <div class="hero-lightbulb">
-            <img
-              src="/images/lightbulb.png"
-              alt="Lightbulb illustration representing ideas and innovation"
-              fetchpriority="high"
-            />
-          </div>
-
           <div class="hero-portrait">
             <img
-              src="/images/Asabe.jpeg"
+              src="/images/asabe-cutout.webp"
               alt="Portrait of Asabe Nasir"
               fetchpriority="high"
             />
@@ -103,9 +95,10 @@ const turnstileSiteKey =
               <h3>NigAlert</h3>
 
               <p>
-                A platform designed to enable authorised
-                organisations to publish verified emergency
-                alerts to affected communities in Nigeria.
+                A platform enabling authorised organisations
+                to publish verified emergency alerts and share
+                timely information with affected communities
+                across Nigeria.
               </p>
 
               <a
@@ -137,9 +130,10 @@ const turnstileSiteKey =
               <h3>ThoughtShare-Dev</h3>
 
               <p>
-                A collaborative software platform designed
-                to support knowledge exchange and shared
-                digital resources.
+                A collaborative platform designed to encourage
+                knowledge exchange, shared digital resources
+                and collaborative learning within its
+                user community.
               </p>
 
               <a
@@ -172,11 +166,8 @@ const turnstileSiteKey =
 
               <p>
                 An analysis of India's rural employment programme,
-                examining implementation and performance data
-                to identify key trends, assess outcomes and
-                uncover insights. The findings are presented
-                through data visualisations and a structured
-                presentation.
+                using implementation and performance data to identify
+                trends and present findings through visualisations.
               </p>
 
               <a
@@ -363,17 +354,40 @@ const turnstileSiteKey =
     >
       <div class="page-container">
 
-        <h2 id="about-title" class="section-heading">
-          About <span>Me</span>
-        </h2>
+        <div class="about-layout">
 
-        <div class="about-content">
-          <p>
-            Technology matters most when it solves a real problem.
-            I design APIs, manage database systems, and turn
-            business requirements into practical software,
-            creating reliable systems with lasting value.
-          </p>
+          <!-- ABOUT TEXT -->
+
+          <div class="about-copy">
+
+            <h2 id="about-title" class="section-heading">
+              About <span>Me</span>
+            </h2>
+
+            <div class="about-content">
+              <p>
+                If your process is messy, your numbers are scattered,
+                or your brand isn't telling your story, I can help.
+                I build reliable systems and make sure the numbers
+                behind them add up. I also support organisations
+                with finance, brand identity, and social media.
+                Tell me what you're working on below.
+              </p>
+            </div>
+
+          </div>
+
+
+          <!-- ABOUT LIGHTBULB ILLUSTRATION -->
+
+          <div class="about-visual">
+            <img
+              src="/images/lightbulb.png"
+              alt="Lightbulb illustration representing ideas and innovation"
+              loading="lazy"
+            />
+          </div>
+
         </div>
 
       </div>
@@ -477,46 +491,6 @@ const turnstileSiteKey =
                 Other
               </option>
             </select>
-
-
-            <label class="sr-only" for="contact-company">
-              Company
-            </label>
-
-            <input
-              type="text"
-              id="contact-company"
-              name="company"
-              placeholder="Company (Optional)"
-              maxlength="120"
-              autocomplete="organization"
-            />
-
-
-            <label class="sr-only" for="contact-budget">
-              Estimated budget
-            </label>
-
-            <input
-              type="text"
-              id="contact-budget"
-              name="budget"
-              placeholder="Estimated Budget (Optional)"
-              maxlength="80"
-            />
-
-
-            <label class="sr-only" for="contact-timeline">
-              Project timeline
-            </label>
-
-            <input
-              type="text"
-              id="contact-timeline"
-              name="timeline"
-              placeholder="Project Timeline (Optional)"
-              maxlength="80"
-            />
 
 
             <label class="sr-only" for="contact-message">
@@ -678,9 +652,6 @@ const turnstileSiteKey =
         name: String(formData.get('name') || '').trim(),
         email: String(formData.get('email') || '').trim(),
         category: String(formData.get('category') || ''),
-        company: String(formData.get('company') || '').trim(),
-        budget: String(formData.get('budget') || '').trim(),
-        timeline: String(formData.get('timeline') || '').trim(),
         message: String(formData.get('message') || '').trim(),
         turnstileToken
       };
@@ -767,13 +738,6 @@ const turnstileSiteKey =
 
 
 <style>
-
-/* =====================================
-   FONTS
-===================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
-
 
 /* =====================================
    COLOUR SYSTEM
@@ -869,6 +833,7 @@ const turnstileSiteKey =
   font-family: 'Poppins', sans-serif;
   font-size: clamp(0.78rem, 1.2vw, 0.95rem);
   line-height: 1.7;
+  text-wrap: balance;
 }
 
 
@@ -903,65 +868,47 @@ const turnstileSiteKey =
 
 
 /* =====================================
-   HERO VISUALS
+   HERO PORTRAIT
 ===================================== */
 
-/* Extend the visual area towards the right edge. */
-
 .hero-visual {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 165px;
+  display: flex;
   align-items: center;
-  gap: 18px;
+  justify-content: flex-end;
 
   width: calc(100% + max(24px, (100vw - 1160px) / 2));
   margin-right: calc(-1 * max(24px, (100vw - 1160px) / 2));
 
-  padding-right: 0;
   box-sizing: border-box;
   min-width: 0;
   min-height: 350px;
 }
 
 
-/* Lightbulb without a circle or visible frame. */
-
-.hero-lightbulb {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  background: transparent;
-}
-
-
-.hero-lightbulb img {
-  display: block;
-  width: 100%;
-  max-width: 310px;
-  max-height: 330px;
-  height: auto;
-  object-fit: contain;
-  background: transparent;
-  filter: drop-shadow(0 0 22px rgba(232, 154, 85, 0.35));
-}
-
-
-/* Personal photograph aligned to the right edge. */
-
 .hero-portrait {
   position: relative;
-  justify-self: end;
-  align-self: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
 
-  width: 165px;
-  height: 345px;
+  width: 260px;
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
 
   overflow: hidden;
   background: transparent;
   border: none;
   border-radius: 0;
+
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 14%);
+  -webkit-mask-composite: source-in;
+
+  mask-image:
+    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 14%);
+  mask-composite: intersect;
 }
 
 
@@ -969,8 +916,8 @@ const turnstileSiteKey =
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 
@@ -1004,6 +951,8 @@ const turnstileSiteKey =
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 22px;
 }
 
@@ -1071,7 +1020,10 @@ const turnstileSiteKey =
 
 
 .project-content p {
+  flex: 1;
   margin-top: 8px;
+  margin-bottom: 0;
+
   color: var(--page-muted);
   font-family: 'Poppins', sans-serif;
   font-size: 0.76rem;
@@ -1084,7 +1036,7 @@ const turnstileSiteKey =
   align-items: center;
   justify-content: center;
 
-  margin-top: 12px;
+  margin-top: auto;
   padding: 9px 17px;
 
   color: #17212c;
@@ -1111,6 +1063,9 @@ const turnstileSiteKey =
 
 .skills-section {
   background: var(--page-bg);
+
+  /* Reduce excess space before About Me. */
+  padding-bottom: clamp(40px, 5vw, 65px);
 }
 
 
@@ -1240,19 +1195,36 @@ const turnstileSiteKey =
 
 .about-section {
   background: var(--page-bg);
-  text-align: center;
+  text-align: left;
+
+  /* Reduce the gap after Technologies & Tools. */
+  padding-top: clamp(40px, 5vw, 65px);
+}
+
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+
+.about-copy {
+  min-width: 0;
 }
 
 
 .about-section .section-heading {
   margin-bottom: 20px;
-  text-align: center;
+  text-align: left;
 }
 
 
 .about-content {
   max-width: 760px;
-  margin-inline: auto;
+  margin-inline: 0;
 }
 
 
@@ -1261,6 +1233,32 @@ const turnstileSiteKey =
   font-family: 'Poppins', sans-serif;
   font-size: 0.9rem;
   line-height: 1.85;
+}
+
+
+/* ABOUT LIGHTBULB ILLUSTRATION */
+
+.about-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+
+.about-visual img {
+  display: block;
+
+  width: min(100%, 260px);
+  max-height: 260px;
+
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+
+  filter: drop-shadow(
+    0 0 22px rgba(232, 154, 85, 0.25)
+  );
 }
 
 
@@ -1503,12 +1501,12 @@ const turnstileSiteKey =
   }
 
   .hero-visual {
-    grid-template-columns: minmax(0, 1fr) 145px;
+    justify-content: flex-end;
+    min-height: 310px;
   }
 
   .hero-portrait {
-    width: 145px;
-    height: 310px;
+    width: 220px;
   }
 
   .projects-grid {
@@ -1564,22 +1562,12 @@ const turnstileSiteKey =
     margin-right: -18px;
     padding-right: 0;
 
-    grid-template-columns: minmax(0, 1fr) minmax(105px, 32%);
-    gap: 12px;
-
+    justify-content: flex-end;
     min-height: 265px;
   }
 
-  .hero-lightbulb img {
-    max-width: 260px;
-    max-height: 265px;
-  }
-
   .hero-portrait {
-    width: 100%;
-    max-width: 145px;
-    height: 265px;
-    justify-self: end;
+    width: min(42vw, 190px);
   }
 
   .projects-grid {
@@ -1621,9 +1609,45 @@ const turnstileSiteKey =
     font-size: 0.67rem;
   }
 
+
+  /* REDUCE SECTION SPACING */
+
+  .skills-section {
+    padding-bottom: 35px;
+  }
+
+  .about-section {
+    padding-top: 40px;
+    text-align: center;
+  }
+
+
+  /* ABOUT LAYOUT */
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .about-section .section-heading {
+    text-align: center;
+  }
+
+  .about-content {
+    margin-inline: auto;
+  }
+
   .about-content p {
     font-size: 0.85rem;
   }
+
+  .about-visual img {
+    width: min(100%, 190px);
+    max-height: 200px;
+  }
+
+
+  /* CONTACT */
 
   .contact-section {
     padding-block: 50px;
