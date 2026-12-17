@@ -9,7 +9,7 @@
     "node": ">=24 <27"
   },
   "scripts": {
-    "start": "node --env-file=.env src/server.js",
+    "start": "node src/server.js",
     "dev": "node --watch --env-file=.env src/server.js",
     "test": "node --test",
     "check": "node --check src/server.js && node --check src/server-lifecycle.js && node --check src/app.js && node --check src/config/env.js && node --check src/controllers/contact.controller.js && node --check src/middleware/error-handler.js && node --check src/middleware/request-id.js && node --check src/routes/contact.routes.js && node --check src/schemas/contact.schema.js && node --check src/services/contact.service.js && node --check src/services/email.service.js && node --check src/services/turnstile.service.js"
