@@ -1,3 +1,4 @@
+
 # Asabe Nasir | Professional Portfolio
 
 A professional personal-brand website showcasing Asabe Nasir's work and capabilities across software engineering, technology, finance, business management, data analytics and business intelligence.
@@ -85,8 +86,8 @@ This confirms a successful local integration test. Production hosting and delive
 - Express Rate Limit
 
 ### External Services
-- Cloudflare Turnstile — bot protection
-- Resend — transactional email notifications
+- Cloudflare Turnstile bot protection
+- Resend transactional email notifications
 
 ### Development Tools
 - Git
