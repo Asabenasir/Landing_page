@@ -47,17 +47,18 @@
   /* Typography */
 
   --font-display:
-    "Manrope",
-    Arial,
-    sans-serif;
+    "Playfair Display",
+    Georgia,
+    serif;
 
   --font-body:
-    "Manrope",
+    "Poppins",
     Arial,
     sans-serif;
 
   --font-mono:
-    "IBM Plex Mono",
+    ui-monospace,
+    Consolas,
     monospace;
 
   /* Type scale */

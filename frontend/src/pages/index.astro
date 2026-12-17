@@ -2,6 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const contactApiUrl =
+  import.meta.env.PUBLIC_CONTACT_API_URL ?? 'http://localhost:6060';
+
+const turnstileSiteKey =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 
 <BaseLayout>
@@ -27,36 +33,26 @@ import Footer from '../components/Footer.astro';
           </p>
 
           <div class="hero-actions">
-            <a href="#work" class="button-primary">
-              Explore my work
-            </a>
-
             <a href="#contact" class="button-primary">
               Discuss a project
+            </a>
+
+            <a href="#work" class="button-secondary">
+              Explore my work
             </a>
           </div>
         </div>
 
-        <!-- HERO VISUALS -->
+        <!-- HERO PORTRAIT -->
 
         <div class="hero-visual">
-
-          <div class="hero-lightbulb">
-            <img
-              src="/images/lightbulb.png"
-              alt="Lightbulb illustration representing ideas and innovation"
-              fetchpriority="high"
-            />
-          </div>
-
           <div class="hero-portrait">
             <img
-              src="/images/Asabe.jpeg"
+              src="/images/asabe-cutout.webp"
               alt="Portrait of Asabe Nasir"
               fetchpriority="high"
             />
           </div>
-
         </div>
 
       </div>
@@ -83,7 +79,6 @@ import Footer from '../components/Footer.astro';
           <!-- NIGALERT -->
 
           <article class="project-card">
-
             <div class="project-image">
               <img
                 src="/images/nigalert-preview.webp"
@@ -96,9 +91,10 @@ import Footer from '../components/Footer.astro';
               <h3>NigAlert</h3>
 
               <p>
-                A platform designed to enable authorised
-                organisations to publish verified emergency
-                alerts to affected communities in Nigeria.
+                A platform enabling authorised organisations
+                to publish verified emergency alerts and share
+                timely information with affected communities
+                across Nigeria.
               </p>
 
               <a
@@ -110,14 +106,12 @@ import Footer from '../components/Footer.astro';
                 View Project
               </a>
             </div>
-
           </article>
 
 
           <!-- THOUGHTSHARE -->
 
           <article class="project-card">
-
             <div class="project-image">
               <img
                 src="/images/thoughtshare-preview.jpg"
@@ -130,9 +124,10 @@ import Footer from '../components/Footer.astro';
               <h3>ThoughtShare-Dev</h3>
 
               <p>
-                A collaborative software platform designed
-                to support knowledge exchange and shared
-                digital resources.
+                A collaborative platform designed to encourage
+                knowledge exchange, shared digital resources
+                and collaborative learning within its
+                user community.
               </p>
 
               <a
@@ -144,14 +139,12 @@ import Footer from '../components/Footer.astro';
                 View Project
               </a>
             </div>
-
           </article>
 
 
           <!-- MGNREGA -->
 
           <article class="project-card">
-
             <div class="project-image">
               <img
                 src="/images/mgnrega-analysis.webp"
@@ -165,11 +158,8 @@ import Footer from '../components/Footer.astro';
 
               <p>
                 An analysis of India's rural employment programme,
-                examining implementation and performance data
-                to identify key trends, assess outcomes and
-                uncover insights. The findings are presented
-                through data visualisations and a structured
-                presentation.
+                using implementation and performance data to identify
+                trends and present findings through visualisations.
               </p>
 
               <a
@@ -181,7 +171,6 @@ import Footer from '../components/Footer.astro';
                 View Project
               </a>
             </div>
-
           </article>
 
         </div>
@@ -219,9 +208,9 @@ import Footer from '../components/Footer.astro';
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path d="m8 17-5-5 5-5"/>
-                <path d="m16 7 5 5-5 5"/>
-                <path d="m14 4-4 16"/>
+                <path d="m8 17-5-5 5-5" />
+                <path d="m16 7 5 5-5 5" />
+                <path d="m14 4-4 16" />
               </svg>
             </div>
 
@@ -246,9 +235,9 @@ import Footer from '../components/Footer.astro';
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path d="m8 8-4 4 4 4"/>
-                <path d="m16 8 4 4-4 4"/>
-                <path d="m14 5-4 14"/>
+                <path d="m8 8-4 4 4 4" />
+                <path d="m16 8 4 4-4 4" />
+                <path d="m14 5-4 14" />
               </svg>
             </div>
 
@@ -273,10 +262,10 @@ import Footer from '../components/Footer.astro';
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <ellipse cx="12" cy="5" rx="8" ry="3"/>
-                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
-                <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
-                <path d="M4 5c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+                <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+                <path d="M4 5c0 1.7 3.6 3 8 3s8-1.3 8-3" />
               </svg>
             </div>
 
@@ -301,10 +290,10 @@ import Footer from '../components/Footer.astro';
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <rect x="3" y="7" width="18" height="13" rx="2"/>
-                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                <path d="M3 12h18"/>
-                <path d="M10 12v2h4v-2"/>
+                <rect x="3" y="7" width="18" height="13" rx="2" />
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <path d="M3 12h18" />
+                <path d="M10 12v2h4v-2" />
               </svg>
             </div>
 
@@ -321,7 +310,6 @@ import Footer from '../components/Footer.astro';
         <!-- TECHNOLOGIES & TOOLS -->
 
         <div class="technology-stack">
-
           <h3>TECHNOLOGIES &amp; TOOLS</h3>
 
           <div class="stack-tags">
@@ -338,7 +326,6 @@ import Footer from '../components/Footer.astro';
             <span>Docker</span>
             <span>Postman</span>
           </div>
-
         </div>
 
       </div>
@@ -356,17 +343,43 @@ import Footer from '../components/Footer.astro';
     >
       <div class="page-container">
 
-        <h2 id="about-title" class="section-heading">
-          About <span>Me</span>
-        </h2>
+        <div class="about-layout">
 
-        <div class="about-content">
-          <p>
-            Technology matters most when it solves a real problem.
-            I design APIs, manage database systems, and turn
-            business requirements into practical software,
-            creating reliable systems with lasting value.
-          </p>
+          <!-- ABOUT TEXT -->
+
+          <div class="about-copy">
+            <h2 id="about-title" class="section-heading">
+              About <span>Me</span>
+            </h2>
+
+            <div class="about-content">
+              <p>
+                Technology is most valuable when it solves a real problem. I build
+                secure, maintainable backend applications, APIs and database-driven
+                systems that help organisations work more efficiently.
+              </p>
+
+              <p>
+                I also provide business solutions, from streamlining processes and
+                supporting financial management to developing brand identity and
+                social media presence. Whether you need a new system, clearer numbers
+                or a stronger brand, I can help turn your requirements into
+                practical results.
+              </p>
+            </div>
+          </div>
+
+
+          <!-- ABOUT LIGHTBULB ILLUSTRATION -->
+
+          <div class="about-visual">
+            <img
+              src="/images/lightbulb.png"
+              alt="Lightbulb illustration representing ideas and innovation"
+              loading="lazy"
+            />
+          </div>
+
         </div>
 
       </div>
@@ -383,7 +396,6 @@ import Footer from '../components/Footer.astro';
       aria-labelledby="contact-title"
     >
       <div class="contact-overlay">
-
         <div class="contact-container">
 
           <h2 id="contact-title">
@@ -397,69 +409,126 @@ import Footer from '../components/Footer.astro';
           <!-- CONTACT FORM -->
 
           <form
+            id="contact-form"
             class="contact-form"
-            action="https://formspree.io/f/YOUR_FORM_ID"
-            method="POST"
+            method="post"
+            data-api-url={contactApiUrl}
+            aria-describedby="contact-status"
           >
 
             <label class="sr-only" for="contact-name">
-              Name
+              Full name
             </label>
 
             <input
               type="text"
               id="contact-name"
               name="name"
-              placeholder="Name"
+              placeholder="Full Name"
               autocomplete="name"
+              minlength="2"
+              maxlength="100"
               required
             />
 
+
             <label class="sr-only" for="contact-email">
-              Email
+              Email address
             </label>
 
             <input
               type="email"
               id="contact-email"
               name="email"
-              placeholder="Email"
+              placeholder="Email Address"
               autocomplete="email"
+              maxlength="254"
               required
             />
 
-            <label class="sr-only" for="contact-subject">
-              Subject
+
+            <label class="sr-only" for="contact-category">
+              Enquiry category
             </label>
 
-            <input
-              type="text"
-              id="contact-subject"
-              name="subject"
-              placeholder="Subject"
+            <select
+              id="contact-category"
+              name="category"
               required
-            />
+            >
+              <option value="">Select Enquiry Category</option>
+
+              <option value="software-technology">
+                Software and Technology
+              </option>
+
+              <option value="finance-business-management">
+                Finance and Business Management
+              </option>
+
+              <option value="data-business-intelligence">
+                Data and Business Intelligence
+              </option>
+
+              <option value="maintenance-support">
+                Maintenance and Support
+              </option>
+
+              <option value="consultation">
+                Consultation
+              </option>
+
+              <option value="other">
+                Other
+              </option>
+            </select>
+
 
             <label class="sr-only" for="contact-message">
-              Message
+              Your message
             </label>
 
             <textarea
               id="contact-message"
               name="message"
               rows="5"
-              placeholder="Message"
+              placeholder="Tell me about your project..."
+              minlength="15"
+              maxlength="5000"
               required
             ></textarea>
 
-            <button type="submit" class="contact-submit">
+
+            {turnstileSiteKey ? (
+              <div
+                id="contact-turnstile"
+                data-sitekey={turnstileSiteKey}
+              ></div>
+            ) : (
+              <p class="contact-config-notice">
+                Secure contact verification is not configured yet.
+              </p>
+            )}
+
+
+            <p
+              id="contact-status"
+              class="contact-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+
+            <button
+              type="submit"
+              class="contact-submit"
+            >
               Send Message
             </button>
 
           </form>
 
         </div>
-
       </div>
     </section>
 
@@ -470,17 +539,207 @@ import Footer from '../components/Footer.astro';
 </BaseLayout>
 
 
+<!-- =====================================
+     CONTACT FORM FUNCTIONALITY
+====================================== -->
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('contact-form');
+
+    if (!form) return;
+
+    const status = document.getElementById('contact-status');
+    const button = form.querySelector('button[type="submit"]');
+    const apiUrl = (form.dataset.apiUrl || '').replace(/\/+$/, '');
+    const turnstileContainer = document.getElementById('contact-turnstile');
+
+    let widgetId = null;
+
+    function setStatus(message, state = 'info') {
+      status.textContent = message;
+      status.dataset.state = state;
+    }
+
+    // Cloudflare calls this function after its API script loads.
+    window.onContactTurnstileLoad = function () {
+      if (!turnstileContainer || !turnstileContainer.dataset.sitekey) {
+        return;
+      }
+
+      widgetId = window.turnstile.render(
+        '#contact-turnstile',
+        {
+          sitekey: turnstileContainer.dataset.sitekey,
+          action: 'contact',
+          theme: 'dark',
+
+          callback() {
+            setStatus(
+              'Security verification complete.',
+              'info'
+            );
+          },
+
+          'expired-callback'() {
+            setStatus(
+              'Verification expired. Please complete it again.',
+              'error'
+            );
+          },
+
+          'error-callback'() {
+            setStatus(
+              'Verification could not load. Please try again.',
+              'error'
+            );
+          }
+        }
+      );
+    };
+
+
+    // Handle contact form submission.
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      if (!turnstileContainer) {
+        setStatus(
+          'Secure contact verification is not configured yet.',
+          'error'
+        );
+        return;
+      }
+
+      if (!window.turnstile || widgetId === null) {
+        setStatus(
+          'Security verification is still loading. Please try again.',
+          'error'
+        );
+        return;
+      }
+
+      const turnstileToken =
+        window.turnstile.getResponse(widgetId);
+
+      if (!turnstileToken) {
+        setStatus(
+          'Please complete the security verification.',
+          'error'
+        );
+        return;
+      }
+
+
+      // Collect submitted form data.
+      const formData = new FormData(form);
+
+      const payload = {
+        name: String(formData.get('name') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        category: String(formData.get('category') || ''),
+        message: String(formData.get('message') || '').trim(),
+        turnstileToken
+      };
+
+
+      // Update the button and status.
+      button.disabled = true;
+      button.textContent = 'Sending...';
+
+      setStatus(
+        'Submitting your enquiry...',
+        'info'
+      );
+
+
+      try {
+        const response = await fetch(
+          `${apiUrl}/api/v1/contact-inquiries`,
+          {
+            method: 'POST',
+
+            headers: {
+              'Content-Type': 'application/json'
+            },
+
+            credentials: 'omit',
+
+            body: JSON.stringify(payload)
+          }
+        );
+
+        const result = await response.json().catch(() => null);
+
+
+        // Handle unsuccessful responses.
+        if (response.status !== 202) {
+          setStatus(
+            result?.error?.message ||
+              'Your enquiry could not be submitted. Please try again.',
+            'error'
+          );
+
+          return;
+        }
+
+
+        // Handle successful submission.
+        setStatus(
+          result?.message ||
+            'Your enquiry has been submitted successfully. Thank you!',
+          'success'
+        );
+
+        form.reset();
+
+      } catch {
+        setStatus(
+          'Unable to connect to the contact service. Please try again shortly.',
+          'error'
+        );
+
+      } finally {
+        if (window.turnstile && widgetId !== null) {
+          window.turnstile.reset(widgetId);
+        }
+
+        button.disabled = false;
+        button.textContent = 'Send Message';
+      }
+    });
+
+  })();
+</script>
+
+
+<!-- CLOUDFLARE TURNSTILE SCRIPT -->
+
+<script
+  is:inline
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onContactTurnstileLoad"
+  async
+  defer
+></script>
+
+
 <style>
 
 /* =====================================
    FONTS
 ===================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+@import url(
+  'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap'
+);
 
 
 /* =====================================
-   COLOUR SYSTEM
+   COLOUR SYSTEM AND BASE LAYOUT
 ===================================== */
 
 .portfolio-page {
@@ -494,12 +753,23 @@ import Footer from '../components/Footer.astro';
   --page-text: #f5f2ef;
   --page-muted: #c0ccd0;
 
-  --page-border: rgba(100,160,160,0.17);
+  --page-border: rgba(100, 160, 160, 0.17);
 
+  width: 100%;
+  min-width: 0;
   color: var(--page-text);
   background: var(--page-bg);
   font-family: 'Poppins', sans-serif;
-  overflow: hidden;
+  overflow-x: clip;
+}
+
+/* Include padding and borders in declared element widths. */
+
+.portfolio-page,
+.portfolio-page *,
+.portfolio-page *::before,
+.portfolio-page *::after {
+  box-sizing: border-box;
 }
 
 .page-container {
@@ -508,13 +778,25 @@ import Footer from '../components/Footer.astro';
 }
 
 .page-section {
-  padding-block: clamp(70px, 8vw, 110px);
+  padding-block: clamp(64px, 7vw, 96px);
 }
 
 .portfolio-page h1,
 .portfolio-page h2,
 .portfolio-page h3 {
   font-family: 'Playfair Display', Georgia, serif;
+}
+
+.portfolio-page img,
+.portfolio-page svg {
+  max-width: 100%;
+}
+
+.portfolio-page p,
+.portfolio-page h1,
+.portfolio-page h2,
+.portfolio-page h3 {
+  overflow-wrap: break-word;
 }
 
 
@@ -524,18 +806,18 @@ import Footer from '../components/Footer.astro';
 
 .hero-section {
   position: relative;
-  min-height: 390px;
-  padding-block: 65px 75px;
   display: flex;
   align-items: center;
+  min-height: 390px;
+  padding-block: 65px 75px;
   background: var(--page-bg);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  gap: 35px;
+  gap: clamp(24px, 3vw, 35px);
 }
 
 .hero-copy {
@@ -560,106 +842,122 @@ import Footer from '../components/Footer.astro';
 }
 
 .hero-tagline {
+  max-width: 38rem;
   margin-top: 14px;
   color: var(--page-text);
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(0.78rem, 1.2vw, 0.95rem);
+  font-size: clamp(0.82rem, 1.2vw, 0.95rem);
   line-height: 1.7;
+  text-wrap: pretty;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   margin-top: 23px;
 }
 
-.button-primary {
+.button-primary,
+.button-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 11px 16px;
-  color: #17212c;
-  background: var(--page-gold);
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1.5px solid var(--page-gold);
   border-radius: 5px;
   font-family: 'Poppins', sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
   text-decoration: none;
-  transition: background 180ms ease, transform 180ms ease;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.button-primary {
+  color: #17212c;
+  background: var(--page-gold);
+}
+
+.button-secondary {
+  color: var(--page-gold);
+  background: transparent;
 }
 
 .button-primary:hover {
   background: var(--page-gold-light);
+  border-color: var(--page-gold-light);
   transform: translateY(-2px);
+}
+
+.button-secondary:hover {
+  color: #17212c;
+  background: var(--page-gold-light);
+  border-color: var(--page-gold-light);
+  transform: translateY(-2px);
+}
+
+.button-primary:focus-visible,
+.button-secondary:focus-visible,
+.project-button:focus-visible,
+.contact-submit:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 
 /* =====================================
-   HERO VISUALS
+   HERO PORTRAIT
 ===================================== */
 
-/* Extend the visual area towards the right edge. */
-
 .hero-visual {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 165px;
-  align-items: center;
-  gap: 18px;
-
-  width: calc(100% + max(24px, (100vw - 1160px) / 2));
-  margin-right: calc(-1 * max(24px, (100vw - 1160px) / 2));
-
-  padding-right: 0;
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 350px;
-}
-
-/* Lightbulb without a circle or visible frame. */
-
-.hero-lightbulb {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 100%;
+  justify-content: flex-end;
+  width: calc(100% + max(24px, (100vw - 1160px) / 2));
   min-width: 0;
-  background: transparent;
+  min-height: 350px;
+  margin-right: calc(-1 * max(24px, (100vw - 1160px) / 2));
+  box-sizing: border-box;
 }
-
-.hero-lightbulb img {
-  display: block;
-  width: 100%;
-  max-width: 310px;
-  max-height: 330px;
-  height: auto;
-  object-fit: contain;
-  background: transparent;
-  filter: drop-shadow(0 0 22px rgba(232,154,85,0.35));
-}
-
-/* Personal photograph aligned to the right edge. */
 
 .hero-portrait {
   position: relative;
-  justify-self: end;
-  align-self: center;
-
-  width: 165px;
-  height: 345px;
-
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: clamp(210px, 22vw, 260px);
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: transparent;
   border: none;
   border-radius: 0;
+
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 14%);
+  -webkit-mask-composite: source-in;
+
+  mask-image:
+    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 14%);
+  mask-composite: intersect;
 }
 
 .hero-portrait img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 
@@ -673,6 +971,7 @@ import Footer from '../components/Footer.astro';
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.9rem, 3vw, 2.4rem);
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .section-heading span {
@@ -691,6 +990,8 @@ import Footer from '../components/Footer.astro';
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 22px;
 }
 
@@ -699,28 +1000,24 @@ import Footer from '../components/Footer.astro';
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-
   background: var(--page-panel);
   border: 1px solid var(--page-border);
   border-radius: 9px;
-
   transition: transform 180ms ease, border-color 180ms ease;
 }
 
 .project-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(232,154,85,0.5);
+  border-color: rgba(232, 154, 85, 0.5);
 }
 
 .project-image {
-  width: 100%;
-  height: 175px;
-  padding: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
+  width: 100%;
+  height: 175px;
+  padding: 0;
   overflow: hidden;
   background: #17252c;
 }
@@ -735,9 +1032,10 @@ import Footer from '../components/Footer.astro';
 
 .project-content {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  flex: 1;
+  min-width: 0;
   padding: 15px 16px 17px;
   text-align: center;
 }
@@ -751,7 +1049,9 @@ import Footer from '../components/Footer.astro';
 }
 
 .project-content p {
+  flex: 1;
   margin-top: 8px;
+  margin-bottom: 18px;
   color: var(--page-muted);
   font-family: 'Poppins', sans-serif;
   font-size: 0.76rem;
@@ -762,19 +1062,18 @@ import Footer from '../components/Footer.astro';
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  margin-top: 12px;
+  min-height: 40px;
+  margin-top: auto;
   padding: 9px 17px;
-
   color: #17212c;
   background: var(--page-gold);
   border-radius: 5px;
-
   font-family: 'Poppins', sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
   text-decoration: none;
-
   transition: background 180ms ease;
 }
 
@@ -788,12 +1087,13 @@ import Footer from '../components/Footer.astro';
 ===================================== */
 
 .skills-section {
+  padding-bottom: clamp(40px, 5vw, 65px);
   background: var(--page-bg);
 }
 
 .skills-heading {
-  color: var(--page-gold);
   margin-bottom: 25px;
+  color: var(--page-gold);
 }
 
 .skills-grid {
@@ -803,34 +1103,30 @@ import Footer from '../components/Footer.astro';
 }
 
 .skill-card {
-  min-width: 0;
-  min-height: 180px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-
+  min-width: 0;
+  min-height: 180px;
   padding: 22px 13px;
-  text-align: center;
-
   background: var(--page-panel);
   border: 1px solid var(--page-border);
   border-radius: 9px;
-
+  text-align: center;
   transition: transform 180ms ease, border-color 180ms ease;
 }
 
 .skill-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(232,154,85,0.5);
+  border-color: rgba(232, 154, 85, 0.5);
 }
 
 .skill-icon {
-  width: 39px;
-  height: 39px;
   display: grid;
   place-items: center;
+  width: 39px;
+  height: 39px;
   margin-bottom: 12px;
   color: var(--page-gold);
 }
@@ -841,11 +1137,10 @@ import Footer from '../components/Footer.astro';
 }
 
 .skill-card h3 {
-  min-height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-
+  min-height: 42px;
   color: #fff;
   font-size: 0.94rem;
   font-weight: 700;
@@ -877,6 +1172,7 @@ import Footer from '../components/Footer.astro';
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.4rem;
   font-weight: 700;
+  line-height: 1.3;
   text-align: center;
 }
 
@@ -889,15 +1185,18 @@ import Footer from '../components/Footer.astro';
 
 .stack-tags span {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
   padding: 8px 13px;
-
   color: var(--page-muted);
-  background: rgba(255,255,255,0.035);
+  background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--page-border);
   border-radius: 5px;
-
   font-size: 0.72rem;
   font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 
@@ -906,18 +1205,30 @@ import Footer from '../components/Footer.astro';
 ===================================== */
 
 .about-section {
+  padding-top: clamp(40px, 5vw, 65px);
   background: var(--page-bg);
-  text-align: center;
+  text-align: left;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.about-copy {
+  min-width: 0;
 }
 
 .about-section .section-heading {
   margin-bottom: 20px;
-  text-align: center;
+  text-align: left;
 }
 
 .about-content {
   max-width: 760px;
-  margin-inline: auto;
+  margin-inline: 0;
 }
 
 .about-content p {
@@ -925,6 +1236,27 @@ import Footer from '../components/Footer.astro';
   font-family: 'Poppins', sans-serif;
   font-size: 0.9rem;
   line-height: 1.85;
+}
+
+.about-content p + p {
+  margin-top: 16px;
+}
+
+.about-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.about-visual img {
+  display: block;
+  width: min(100%, 260px);
+  max-height: 260px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 0 22px rgba(232, 154, 85, 0.25));
 }
 
 
@@ -936,27 +1268,27 @@ import Footer from '../components/Footer.astro';
   position: relative;
   padding: 55px 20px 65px;
   background-color: var(--page-bg);
-
   background-image:
     linear-gradient(
-      rgba(12,19,27,0.82),
-      rgba(12,19,27,0.87)
+      rgba(12, 19, 27, 0.82),
+      rgba(12, 19, 27, 0.87)
     ),
     url('/images/workspace-background.jpg');
-
   background-size: cover;
   background-position: center 55%;
   background-repeat: no-repeat;
 }
 
 .contact-overlay {
-  width: 100%;
   display: flex;
   justify-content: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .contact-container {
   width: min(100%, 460px);
+  min-width: 0;
   text-align: center;
 }
 
@@ -966,6 +1298,7 @@ import Footer from '../components/Footer.astro';
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .contact-container h2 span {
@@ -978,6 +1311,7 @@ import Footer from '../components/Footer.astro';
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.05rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 
@@ -989,31 +1323,31 @@ import Footer from '../components/Footer.astro';
   display: flex;
   flex-direction: column;
   gap: 12px;
-
   width: 100%;
+  min-width: 0;
   margin-top: 27px;
   padding: 15px 20px;
 }
 
 .contact-form input,
-.contact-form textarea {
+.contact-form textarea,
+.contact-form select {
   display: block;
   width: 100%;
+  min-width: 0;
   padding: 13px 14px;
-
   color: #f4f3ee;
   background: rgba(48, 70, 91, 0.55);
   backdrop-filter: blur(4px);
-
-  border: 1px solid rgba(255,255,255,0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 5px;
-
   font-family: 'Poppins', sans-serif;
   font-size: 0.8rem;
   opacity: 1;
 }
 
-.contact-form input {
+.contact-form input,
+.contact-form select {
   min-height: 43px;
 }
 
@@ -1028,36 +1362,74 @@ import Footer from '../components/Footer.astro';
   opacity: 0.9;
 }
 
+.contact-form select {
+  cursor: pointer;
+}
+
+.contact-form select:invalid {
+  color: #e0e6ec;
+}
+
+.contact-form select option {
+  color: #f4f3ee;
+  background: #1c2530;
+}
+
 .contact-form input:focus,
-.contact-form textarea:focus {
+.contact-form textarea:focus,
+.contact-form select:focus {
   outline: 2px solid var(--page-gold);
   border-color: var(--page-gold);
+}
+
+.contact-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: #f4f3ee;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.contact-status[data-state="success"] {
+  color: #86efac;
+}
+
+.contact-status[data-state="error"] {
+  color: #fca5a5;
+}
+
+.contact-config-notice {
+  color: #fca5a5;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: left;
 }
 
 .contact-submit {
   display: block;
   width: 100%;
-  min-height: 43px;
-
+  min-height: 44px;
   margin-top: 2px;
   padding: 11px 16px;
-
   color: #17212c;
   background: var(--page-gold);
-
   border: none;
   border-radius: 5px;
-
   font-family: 'Poppins', sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
-
   cursor: pointer;
   transition: background 180ms ease;
 }
 
 .contact-submit:hover {
   background: var(--page-gold-light);
+}
+
+.contact-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 
@@ -1079,35 +1451,242 @@ import Footer from '../components/Footer.astro';
 
 
 /* =====================================
-   RESPONSIVE DESIGN
+   TABLET LAYOUT
+   Applies from 701px to 1000px.
 ===================================== */
 
-@media (max-width: 1000px) {
+@media (min-width: 701px) and (max-width: 1000px) {
 
-  .hero-grid {
-    grid-template-columns: 1fr 0.9fr;
-    gap: 20px;
+  /* Keep all content within the tablet viewport */
+
+  .portfolio-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
+  .page-container {
+    width: min(900px, calc(100% - 40px));
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .page-section {
+    padding-block: clamp(56px, 7vw, 76px);
+  }
+
+
+  /* HERO */
+
+  .hero-section {
+    min-height: 350px;
+    padding-block: 55px 60px;
+  }
+
+  .hero-grid {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 24px;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.3rem, 5vw, 3.8rem);
+  }
+
+  .hero-tagline {
+    font-size: 0.84rem;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .button-primary,
+  .button-secondary {
+    padding-inline: 14px;
+  }
+
+
+  /* HERO PORTRAIT */
+
   .hero-visual {
-    grid-template-columns: minmax(0, 1fr) 145px;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 300px;
+    margin-right: 0;
+    justify-content: center;
+    align-items: center;
   }
 
   .hero-portrait {
-    width: 145px;
-    height: 310px;
+    width: clamp(180px, 26vw, 230px);
+    max-width: 100%;
+    margin-inline: auto;
   }
+
+  .hero-portrait img {
+    width: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+
+  /* PROJECTS */
 
   .projects-grid {
+    display: grid;
+    width: 100%;
+    min-width: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    align-items: stretch;
+    gap: 18px;
   }
 
+  .project-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .project-image {
+    width: 100%;
+    max-width: 100%;
+    height: 165px;
+    overflow: hidden;
+  }
+
+  .project-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-content {
+    min-width: 0;
+    width: 100%;
+    padding: 15px 14px 17px;
+  }
+
+  .project-content h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .project-content p {
+    overflow-wrap: break-word;
+  }
+
+
+  /* SKILLS */
+
   .skills-grid {
+    display: grid;
+    width: 100%;
+    min-width: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .skill-card {
+    min-width: 0;
+  }
+
+
+  /* TECHNOLOGIES */
+
+  .technology-stack {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stack-tags {
+    justify-content: center;
+  }
+
+  .stack-tags span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+
+  /* ABOUT */
+
+  .about-layout {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+    align-items: center;
+    gap: 24px;
+  }
+
+  .about-copy {
+    min-width: 0;
+  }
+
+  .about-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .about-content p {
+    overflow-wrap: break-word;
+  }
+
+  .about-visual {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .about-visual img {
+    display: block;
+    width: min(100%, 220px);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+
+  /* CONTACT */
+
+  .contact-section {
+    width: 100%;
+    max-width: 100%;
+    padding: 52px 20px 60px;
+  }
+
+  .contact-overlay,
+  .contact-container,
+  .contact-form {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
 }
 
+
+/* =====================================
+   MOBILE LAYOUT
+   Applies at 700px and below.
+===================================== */
 
 @media (max-width: 700px) {
 
@@ -1116,65 +1695,88 @@ import Footer from '../components/Footer.astro';
   }
 
   .page-section {
-    padding-block: 65px;
+    padding-block: clamp(52px, 9vw, 68px);
   }
 
   .hero-section {
-    padding-block: 65px 45px;
+    min-height: 0;
+    padding-block: 54px 42px;
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.8rem, 11vw, 3.8rem);
+    font-size: clamp(2.6rem, 10vw, 3.8rem);
   }
 
   .hero-tagline {
-    font-size: 0.8rem;
+    max-width: 34rem;
+    font-size: 0.84rem;
+    line-height: 1.7;
   }
 
   .hero-actions {
     flex-direction: column;
-  }
-
-  .button-primary {
+    align-items: stretch;
     width: 100%;
+    max-width: 360px;
+    gap: 10px;
+    margin-top: 20px;
   }
 
-  /* Portrait stays at the right side on mobile too. */
+  .button-primary,
+  .button-secondary {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* Centre the portrait horizontally on mobile screens. */
 
   .hero-visual {
-    width: calc(100% + 18px);
-    margin-right: -18px;
-    padding-right: 0;
-
-    grid-template-columns: minmax(0, 1fr) minmax(105px, 32%);
-    gap: 12px;
-
-    min-height: 265px;
-  }
-
-  .hero-lightbulb img {
-    max-width: 260px;
-    max-height: 265px;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+    margin-right: 0;
   }
 
   .hero-portrait {
-    width: 100%;
-    max-width: 145px;
-    height: 265px;
-    justify-self: end;
+    width: min(48vw, 190px);
+    max-width: 190px;
+    justify-content: center;
+    margin-inline: auto;
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 18px;
   }
 
   .project-image {
-    height: 220px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-content {
+    align-items: flex-start;
+    padding: 16px;
+    text-align: left;
+  }
+
+  .project-content h3 {
+    font-size: 1.08rem;
+  }
+
+  .project-content p {
+    margin-bottom: 16px;
+    font-size: 0.78rem;
+  }
+
+  .project-button {
+    align-self: flex-start;
   }
 
   .skills-grid {
@@ -1183,20 +1785,26 @@ import Footer from '../components/Footer.astro';
   }
 
   .skill-card {
-    min-height: 185px;
-    padding: 18px 10px;
+    min-height: 175px;
+    padding: 18px 12px;
   }
 
   .skill-card h3 {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
   }
 
   .skill-card p {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
   }
 
   .technology-stack {
-    margin-top: 40px;
+    margin-top: 42px;
+    padding-top: 22px;
+  }
+
+  .technology-stack h3 {
+    margin-bottom: 18px;
+    font-size: 1.25rem;
   }
 
   .stack-tags {
@@ -1205,35 +1813,104 @@ import Footer from '../components/Footer.astro';
 
   .stack-tags span {
     padding: 7px 10px;
-    font-size: 0.67rem;
+    font-size: 0.68rem;
+  }
+
+  .skills-section {
+    padding-bottom: 36px;
+  }
+
+  .about-section {
+    padding-top: 40px;
+    text-align: center;
+  }
+
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .about-section .section-heading {
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .about-content {
+    margin-inline: auto;
   }
 
   .about-content p {
     font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  .about-visual img {
+    width: min(100%, 190px);
+    max-height: 200px;
   }
 
   .contact-section {
-    padding-block: 50px;
+    padding: 48px 18px 54px;
     background-position: center 55%;
   }
 
   .contact-form {
-    padding-inline: 5px;
+    padding: 12px 4px;
   }
-
 }
 
 
+/* =====================================
+   SMALL MOBILE LAYOUT
+   Applies at 380px and below.
+===================================== */
+
 @media (max-width: 380px) {
 
+  .page-container {
+    width: calc(100% - 32px);
+  }
+
+  .hero-section {
+    padding-block: 44px 36px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.3rem, 11vw, 2.8rem);
+  }
+
+  .hero-tagline {
+    font-size: 0.78rem;
+  }
+
+  .hero-portrait {
+    width: min(46vw, 165px);
+  }
+
   .skills-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .skill-card {
-    min-height: 155px;
+    min-height: 150px;
   }
 
+  .stack-tags {
+    gap: 7px;
+  }
+
+  .stack-tags span {
+    padding: 7px 9px;
+    font-size: 0.66rem;
+  }
+
+  .contact-section {
+    padding-inline: 12px;
+  }
+
+  .contact-form {
+    padding-inline: 0;
+  }
 }
 
 
@@ -1246,11 +1923,11 @@ import Footer from '../components/Footer.astro';
   .portfolio-page *,
   .portfolio-page *::before,
   .portfolio-page *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-
 }
 
 </style>

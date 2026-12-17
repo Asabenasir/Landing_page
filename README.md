@@ -1,71 +1,471 @@
-# Asabe Nasir Professional Landing Page
 
-A personal-brand page for two primary service pillars: Software and Technology, and Finance and Business Management. Data analytics and business intelligence connect the two.
+# Asabe Nasir | Professional Portfolio
 
-## Project status
+A professional personal-brand website showcasing Asabe Nasir's work and capabilities across software engineering, technology, finance, business management, data analytics and business intelligence.
 
-- Stage 1: Initial business discovery captured.
-- Stage 2: Available professional documents and project evidence reviewed.
-- Stage 3: Sitemap, user journeys and functional requirements drafted in `docs/stage-3-website-requirements.md`.
-- Stage 4: Architecture, API contract and threat model drafted in `docs/stage-4-architecture-security-api-design.md`.
-- Stage 5: Initial contact API implementation scaffold created in `backend/`.
-- Frontend implementation has not started.
+The website presents professional expertise, selected projects, technical capabilities and business solutions, while providing a secure contact channel for prospective clients, employers and collaborators.
 
-## Architecture at a glance
+---
 
-- Frontend: Astro + TypeScript, static-first. To be implemented in Stage 7.
-- Backend: Node.js 24 LTS + Express 5, CommonJS.
-- Contact API: `POST /api/v1/contact-inquiries`.
-- Bot protection: Cloudflare Turnstile, verified server-side.
-- Notification: Resend HTTPS API adapter.
-- Database: intentionally omitted from release one.
+## Project Status
 
-## Backend setup (Windows PowerShell)
+**Current stage: Local integration and production-readiness testing.**
 
-Requirements: Node.js 24 LTS and npm.
+The initial frontend and backend implementations are complete. The contact form has been connected to the backend, Cloudflare Turnstile and Resend.
 
-1. Open PowerShell in the `backend` directory.
-2. Install dependencies:
+### Frontend Implemented
 
-   ```powershell
-   npm install
-   ```
+The website is built with Astro and includes:
 
-3. Create a local environment file:
+- Professional landing page and hero section.
+- Profile portrait and supporting visual assets.
+- Selected projects and portfolio presentation.
+- Skills and technology sections.
+- About section.
+- Contact form.
+- Responsive page layout.
+- Accessible form labels and submission feedback.
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+### Backend Implemented
 
-4. Open `.env` and fill in the values. Never commit `.env`.
-5. Start the development server:
+The contact API is built with Node.js and Express.
 
-   ```powershell
-   npm run dev
-   ```
+Current capabilities include:
 
-6. Check the health endpoint in another terminal:
+- Contact enquiry endpoint.
+- Server-side request validation using Zod.
+- Cloudflare Turnstile verification.
+- Email notifications through Resend.
+- Rate limiting.
+- Security middleware.
+- Request identification.
+- Centralised error handling.
+- Graceful server shutdown.
+- Automated backend tests.
 
-   ```powershell
-   Invoke-RestMethod http://localhost:6060/health
-   ```
+### Contact Form Integration Implemented and Locally Tested
 
-7. Run the test suite:
+The Astro frontend communicates with the Express contact API through:
 
-   ```powershell
-   npm test
-   ```
+`POST /api/v1/contact-inquiries`
 
-The API will not accept contact submissions until real Turnstile and Resend credentials and a verified sender are configured. Do not use production secrets for local testing.
+The integration includes:
 
-## Environment and secrets
+- Full name and email collection.
+- Enquiry category selection.
+- Optional company, budget and timeline fields.
+- Message validation.
+- Cloudflare Turnstile browser verification.
+- Server-side Turnstile token verification.
+- Email notification through Resend.
+- Loading, success and error feedback.
 
-See `backend/.env.example`. Keep keys only in `.env` locally or in the hosting provider's secret store in production. The `.env` file is ignored by Git.
+**Testing result:** A local test enquiry passed Cloudflare verification, reached the backend and was accepted by Resend. Resend's dashboard reported the notification as delivered.
 
-## Important limitations
+This confirms a successful local integration test. Production hosting and delivery from a custom verified domain have not yet been completed.
 
-- This is a backend scaffold, not a deployed service.
-- Automated tests are included but must be run after dependencies are installed.
-- Provider delivery, Turnstile hostnames, CORS origins and public contact details remain to be configured and verified.
-- The API uses an in-memory rate limiter. It is suitable only for the initial single-instance deployment. A shared store or edge enforcement is required before scaling horizontally.
-- No enquiry database or admin dashboard is included.
+---
+
+## Technology Stack
+
+### Frontend
+- Astro
+- TypeScript
+- Semantic HTML
+- CSS
+- Browser-side JavaScript
+- Static site generation
+
+### Backend
+- Node.js 24.x
+- Express 5
+- CommonJS
+- Zod
+- Helmet
+- CORS
+- Express Rate Limit
+
+### External Services
+- Cloudflare Turnstile bot protection
+- Resend transactional email notifications
+
+### Development Tools
+- Git
+- GitHub
+- npm
+- Visual Studio Code
+- PowerShell
+
+---
+
+## Project Structure
+
+```text
+website-starter/
+|
+|-- backend/
+|   |-- src/
+|   |   |-- config/
+|   |   |-- controllers/
+|   |   |-- middleware/
+|   |   |-- routes/
+|   |   |-- schemas/
+|   |   |-- services/
+|   |   |-- app.js
+|   |   |-- server.js
+|   |   `-- server-lifecycle.js
+|   |
+|   |-- tests/
+|   |-- .env.example
+|   |-- package.json
+|   `-- README.md
+|
+|-- docs/
+|   |-- architecture-security-api-design.md
+|   `-- frontend-plan.md
+|
+|-- frontend/
+|   |-- public/
+|   |   `-- images/
+|   |
+|   |-- src/
+|   |   |-- components/
+|   |   |-- layouts/
+|   |   |-- pages/
+|   |   `-- styles/
+|   |
+|   |-- astro.config.mjs
+|   |-- package.json
+|   `-- README.md
+|
+|-- .gitignore
+`-- README.md
+```
+
+---
+
+## Requirements
+
+- Node.js 24.x recommended.
+- npm.
+- Git.
+
+Verify your installed versions:
+
+```powershell
+node --version
+npm --version
+git --version
+```
+
+---
+
+## Local Development
+
+The frontend and backend run independently. Open two PowerShell terminals from the project directory.
+
+### 1. Configure the Backend
+
+Navigate to the backend directory:
+
+```powershell
+cd backend
+```
+
+Install dependencies:
+
+```powershell
+npm ci
+```
+
+Create the local environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the required variables in `backend/.env`.
+
+Required configuration includes:
+
+- `NODE_ENV`
+- `PORT`
+- `ALLOWED_ORIGINS`
+- `TURNSTILE_SECRET_KEY`
+- `TURNSTILE_EXPECTED_HOSTNAME`
+- `TURNSTILE_EXPECTED_ACTION`
+- `RESEND_API_KEY`
+- `EMAIL_FROM`
+- `EMAIL_TO`
+
+Never commit `backend/.env`.
+
+Start the backend:
+
+```powershell
+npm run dev
+```
+
+The API listens on:
+
+```text
+http://localhost:6060
+```
+
+### 2. Configure the Frontend
+
+Open a second terminal and navigate to:
+
+```powershell
+cd frontend
+```
+
+Install dependencies:
+
+```powershell
+npm ci
+```
+
+Create `frontend/.env` with:
+
+```env
+PUBLIC_CONTACT_API_URL=http://localhost:6060
+PUBLIC_TURNSTILE_SITE_KEY=your-development-site-key
+```
+
+Use the development site key generated by Cloudflare Turnstile.
+
+Start the frontend:
+
+```powershell
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:4321
+```
+
+Never place the Turnstile secret key or Resend API key in the frontend environment file.
+
+---
+
+## Contact API
+
+### Available Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | API health check |
+| POST | `/api/v1/contact-inquiries` | Submit a contact enquiry |
+
+### Contact Request Fields
+
+| Field | Requirement |
+|---|---|
+| `name` | Required |
+| `email` | Required |
+| `category` | Required |
+| `company` | Optional |
+| `budget` | Optional |
+| `timeline` | Optional |
+| `message` | Required |
+| `turnstileToken` | Required |
+
+Supported enquiry categories:
+
+- `software-technology`
+- `finance-business-management`
+- `data-business-intelligence`
+- `maintenance-support`
+- `consultation`
+- `other`
+
+### API Response Behaviour
+
+| HTTP status | Meaning |
+|---|---|
+| 202 | Enquiry accepted |
+| 400 | Request validation failed |
+| 403 | Bot verification failed |
+| 429 | Rate limit exceeded |
+| 503 | Email or verification service unavailable |
+
+The API validates submitted data before requesting email notification delivery.
+
+---
+
+## Security
+
+The project uses several security controls:
+
+- Server-side input validation.
+- Cloudflare Turnstile token verification.
+- Helmet security middleware.
+- Explicit CORS origin configuration.
+- Rate limiting on contact submissions.
+- Request identification.
+- Centralised error handling.
+- Environment-based secret management.
+- Graceful server shutdown.
+
+### Important Security Limitations
+
+- The current rate limiter uses in-memory storage and is intended for a single API instance.
+- A shared rate-limit store or suitable edge enforcement will be required before horizontal scaling.
+- No enquiry database or administrative dashboard is included in release one.
+- Production proxy configuration must be verified before enabling trusted proxy settings.
+
+---
+
+## Testing
+
+### Backend Automated Tests
+
+From the backend directory:
+
+```powershell
+npm test
+```
+
+### Frontend Production Build
+
+From the frontend directory:
+
+```powershell
+npm run build
+```
+
+### Frontend Preview
+
+After a successful production build:
+
+```powershell
+npm run preview
+```
+
+### Backend Health Check
+
+While the backend is running, open another PowerShell terminal:
+
+```powershell
+Invoke-RestMethod http://localhost:6060/health
+```
+
+Expected response:
+
+```json
+{
+  "status": "ok",
+  "service": "asabe-nasir-contact-api"
+}
+```
+
+### Contact Form Integration Test
+
+The local integration has been tested with:
+
+1. Astro contact form submission.
+2. Cloudflare Turnstile verification.
+3. Express API processing.
+4. Resend email notification.
+5. Successful delivery reported in the Resend dashboard.
+
+Final production end-to-end testing remains outstanding.
+
+---
+
+## Environment Variables and Secrets
+
+The backend environment template is maintained in:
+
+`backend/.env.example`
+
+Frontend and backend secrets must remain in their respective local `.env` files or in the production hosting provider's secret manager.
+
+Never commit:
+
+- `.env` files.
+- API keys.
+- Turnstile secret keys.
+- Private credentials.
+- Production secrets.
+
+The frontend and backend Git ignore configurations should continue excluding environment files, dependencies and generated build output.
+
+---
+
+## Documentation
+
+Additional technical documentation:
+
+- [Frontend Documentation](frontend/README.md)
+- [Backend Documentation](backend/README.md)
+- [Architecture, Security and API Design](docs/architecture-security-api-design.md)
+- [Frontend Development Plan](docs/frontend-plan.md)
+
+---
+
+## Remaining Development Roadmap
+
+### 1. Testing and Stabilisation
+- Run the complete backend automated test suite.
+- Verify the frontend production build.
+- Test contact form validation and error handling.
+- Confirm successful email delivery.
+
+### 2. Portfolio Development
+- Improve project case studies.
+- Document actual project contributions and responsibilities.
+- Present technical decisions and project outcomes.
+- Improve the professional services presentation.
+
+### 3. Design and Accessibility
+- Review typography, spacing and visual hierarchy.
+- Test mobile, tablet and desktop layouts.
+- Verify keyboard navigation and accessible feedback.
+- Improve image optimisation and loading performance.
+
+### 4. SEO and Discoverability
+- Add appropriate metadata.
+- Configure canonical URLs.
+- Generate sitemap and robots directives.
+- Improve social sharing metadata.
+- Review structured data and search indexing.
+
+### 5. Production Security and Configuration
+- Register and verify a custom sending domain with Resend.
+- Configure production Turnstile credentials.
+- Configure production CORS origins.
+- Store secrets securely.
+- Review production rate limiting and proxy configuration.
+
+### 6. Deployment
+- Select and configure frontend hosting.
+- Deploy the Express contact API.
+- Connect the custom domain.
+- Configure HTTPS.
+- Test the complete production contact workflow.
+
+---
+
+## Project Information
+
+**Project:** Asabe Nasir Professional Portfolio
+
+**Repository:** Asabenasir/Landing_page
+
+**Frontend:** Astro
+
+**Backend:** Node.js and Express
+
+**Contact Protection:** Cloudflare Turnstile
+
+**Email Service:** Resend
+
+**Current Status:** Local integration implemented and initial email delivery test successful. Production deployment pending.
+
+---
+
+Built to present professional expertise, demonstrate practical project experience and create meaningful opportunities for collaboration.
