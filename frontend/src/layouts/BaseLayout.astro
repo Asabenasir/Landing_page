@@ -1,5 +1,5 @@
----
 
+---
 import '../styles/global.css';
 
 interface Props {
@@ -7,10 +7,39 @@ interface Props {
   description?: string;
 }
 
+const siteUrl = 'https://asabe-nasir-portfolio.onrender.com';
+const canonicalUrl = `${siteUrl}/`;
+const profileImage = `${siteUrl}/images/asabe-cutout.webp`;
+
 const {
-  title = 'Asabe Nasir | Software, Finance and Data Analytics',
-  description = 'Software engineering, finance and business intelligence services for organisations seeking better digital systems and business insights.',
+  title = 'Asabe Nasir | Backend Engineer & Software Developer',
+  description = 'Asabe Nasir is a backend engineer and software developer building secure APIs, database-driven applications and practical digital solutions for organisations.',
 } = Astro.props;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Asabe Nasir',
+  url: canonicalUrl,
+  image: profileImage,
+  jobTitle: 'Backend Engineer and Software Developer',
+  description,
+  sameAs: [
+    'https://github.com/Asabenasir',
+    'https://ng.linkedin.com/in/asabe-nasir',
+  ],
+  knowsAbout: [
+    'Backend Development',
+    'Node.js',
+    'Express.js',
+    'REST APIs',
+    'JavaScript',
+    'Python',
+    'Database Management',
+    'Software Development',
+    'Business Solutions',
+  ],
+};
 ---
 
 <!doctype html>
@@ -19,17 +48,55 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#1C2530" />
+    <!-- Google Search Console ownership verification -->
+    <meta
+      name="google-site-verification"
+      content="ADEEqnHJFuVjSQecUST2viKi4jfp-J_fXU74RBXz4TI"
+    />
 
+    <!-- Search engine metadata -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Website identity -->
+    <meta name="theme-color" content="#1C2530" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Asabe Nasir" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={profileImage} />
+    <meta property="og:image:alt" content="Portrait of Asabe Nasir" />
+
+    <!-- X / Twitter sharing -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={profileImage} />
+    <meta name="twitter:image:alt" content="Portrait of Asabe Nasir" />
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
 
-    <title>{title}</title>
+    <!-- Professional profile structured data -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personSchema)}
+    />
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -37,10 +104,6 @@ const {
   </head>
 
   <body>
-    <a class="skip-link" href="#main-content">
-      Skip to content
-    </a>
-
     <slot />
   </body>
 </html>
