@@ -1,0 +1,1171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const siteUrl = 'https://asabe-nasir-portfolio.onrender.com';
+
+const pageTitle =
+  'NigAlert Case Study | Asabe Nasir — Lead Backend Developer';
+
+const pageDescription =
+  'Explore Asabe Nasir’s work as Lead Backend Developer on NigAlert, a Nigeria-focused emergency alert platform. Discover contributions to backend architecture, Node.js APIs, JWT authentication, access control, alert workflows and database reliability.';
+
+const canonicalUrl = `${siteUrl}/projects/nigalert/`;
+const socialImage = `${siteUrl}/images/nigalert-preview.webp`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  socialImage={socialImage}
+>
+  <Header />
+
+  <main id="main-content" class="nigalert-page">
+
+    <!-- PROJECT HERO -->
+    <section class="case-hero">
+      <div class="case-container">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#work">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">NigAlert</span>
+        </nav>
+
+        <div class="case-hero-grid">
+
+          <div class="case-hero-copy">
+            <p class="eyebrow">PROJECT CASE STUDY</p>
+
+            <h1>NigAlert</h1>
+
+            <p class="case-subtitle">
+              Engineering the backend for structured emergency
+              communication in Nigeria.
+            </p>
+
+            <p class="case-intro">
+              NigAlert is a Nigeria-focused public-safety platform
+              designed to help authorised organisations publish
+              verified emergency alerts and communicate timely
+              information to affected communities.
+            </p>
+
+            <div class="project-meta">
+
+              <div>
+                <span>MY ROLE</span>
+                <strong>Lead Backend Developer</strong>
+              </div>
+
+              <div>
+                <span>PROJECT TYPE</span>
+                <strong>Collaborative Team Project</strong>
+              </div>
+
+              <div>
+                <span>STATUS</span>
+                <strong>Ongoing</strong>
+              </div>
+
+            </div>
+
+            <div class="case-actions">
+              <a
+                href="#my-contribution"
+                class="case-button primary"
+              >
+                Explore my contributions
+              </a>
+
+              <a
+                href="#project-details"
+                class="case-button secondary"
+              >
+                Discuss the project
+              </a>
+            </div>
+          </div>
+
+          <div class="case-hero-image">
+            <img
+              src="/images/nigalert-preview.webp"
+              alt="NigAlert emergency alert platform project preview"
+              fetchpriority="high"
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT OVERVIEW -->
+    <section class="case-section">
+      <div class="case-container overview-grid">
+
+        <div>
+          <p class="eyebrow">01 / PROJECT OVERVIEW</p>
+          <h2>About NigAlert</h2>
+        </div>
+
+        <div class="section-copy">
+
+          <p>
+            NigAlert is a public-safety technology project
+            focused on improving how emergency information
+            is organised, managed and communicated across Nigeria.
+          </p>
+
+          <p>
+            During emergencies, important information can be
+            fragmented across social media, messaging platforms
+            and informal communication channels. This can make
+            it difficult for people to identify reliable updates
+            and distinguish information from authorised sources.
+          </p>
+
+          <p>
+            NigAlert aims to address this challenge by providing
+            a structured platform through which authorised
+            organisations can publish verified emergency
+            information and share timely updates with affected
+            communities.
+          </p>
+
+          <p>
+            The project combines backend application development,
+            authentication, access control and structured alert
+            management to support its broader public-safety
+            objective.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- THE CHALLENGE -->
+    <section class="case-section challenge-section">
+      <div class="case-container">
+
+        <p class="eyebrow">02 / THE CHALLENGE</p>
+
+        <h2>Building trust into emergency communication</h2>
+
+        <p class="section-intro">
+          Emergency communication requires more than publishing
+          information. It requires appropriate access controls,
+          structured workflows and mechanisms for managing
+          information from authorised sources.
+        </p>
+
+        <div class="challenge-grid">
+
+          <article class="challenge-card">
+            <span class="card-number">01</span>
+
+            <h3>Fragmented information</h3>
+
+            <p>
+              Emergency updates may be distributed across
+              different communication platforms and informal
+              networks, making information difficult to organise.
+            </p>
+          </article>
+
+          <article class="challenge-card">
+            <span class="card-number">02</span>
+
+            <h3>Source reliability</h3>
+
+            <p>
+              A structured publishing process needs to
+              distinguish authorised organisations and
+              controlled alert submissions from unverified
+              information.
+            </p>
+          </article>
+
+          <article class="challenge-card">
+            <span class="card-number">03</span>
+
+            <h3>Controlled access</h3>
+
+            <p>
+              Different users require appropriate permissions
+              to interact with protected backend functionality
+              and manage alert-related operations.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKEND LEADERSHIP -->
+    <section class="case-section leadership-section">
+      <div class="case-container overview-grid">
+
+        <div>
+          <p class="eyebrow">03 / BACKEND LEADERSHIP</p>
+          <h2>Leading the backend workstream</h2>
+        </div>
+
+        <div class="section-copy">
+
+          <p>
+            As Lead Backend Developer, I lead the backend
+            development workstream, providing technical direction
+            and overseeing the design, development and integration
+            of the platform's core server-side functionality.
+          </p>
+
+          <p>
+            My work involves organising the backend application
+            structure, developing API functionality, implementing
+            authentication and authorisation controls, and
+            supporting the integration of application workflows.
+          </p>
+
+          <p>
+            I also contribute to aligning backend implementation
+            with the platform's functional requirements, with
+            particular attention to request validation,
+            controlled access and the reliability of
+            server-side operations.
+          </p>
+
+          <p>
+            This role involves translating application
+            requirements into backend components that can
+            support the platform as its functionality evolves.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MY CONTRIBUTIONS -->
+    <section
+      id="my-contribution"
+      class="case-section contribution-section"
+    >
+      <div class="case-container">
+
+        <p class="eyebrow">04 / MY CONTRIBUTIONS</p>
+
+        <h2>Backend engineering and implementation</h2>
+
+        <p class="section-intro">
+          My contributions span the backend architecture,
+          security controls, alert workflows, organisation
+          management and service integration.
+        </p>
+
+        <div class="contribution-list">
+
+          <!-- CONTRIBUTION 01 -->
+          <article class="contribution-item">
+
+            <span class="contribution-number">01</span>
+
+            <div>
+              <h3>Backend architecture and application structure</h3>
+
+              <p>
+                Led the organisation of the backend application
+                into structured components covering configuration,
+                middleware, modules, routes and shared functionality.
+                This modular approach provides a clearer separation
+                of responsibilities and supports maintainability
+                as the application grows.
+              </p>
+            </div>
+
+          </article>
+
+          <!-- CONTRIBUTION 02 -->
+          <article class="contribution-item">
+
+            <span class="contribution-number">02</span>
+
+            <div>
+              <h3>JWT authentication and access control</h3>
+
+              <p>
+                Worked on JSON Web Token (JWT) authentication
+                and role checks to protect backend functionality.
+                These controls support authenticated access and
+                ensure that application operations consider
+                the permissions assigned to different user roles.
+              </p>
+            </div>
+
+          </article>
+
+          <!-- CONTRIBUTION 03 -->
+          <article class="contribution-item">
+
+            <span class="contribution-number">03</span>
+
+            <div>
+              <h3>Alert authorisation and security policies</h3>
+
+              <p>
+                Worked on authorisation policies governing
+                alert-related backend operations. This includes
+                addressing missing authorisation controls
+                to ensure that protected actions are subject
+                to appropriate access checks.
+              </p>
+            </div>
+
+          </article>
+
+          <!-- CONTRIBUTION 04 -->
+          <article class="contribution-item">
+
+            <span class="contribution-number">04</span>
+
+            <div>
+              <h3>Alert creation and request validation</h3>
+
+              <p>
+                Contributed to the alert creation API and
+                validation of draft alert submissions.
+                This supports structured request handling
+                before alert data is processed by the backend.
+              </p>
+            </div>
+
+          </article>
+
+          <!-- CONTRIBUTION 05 -->
+          <article class="contribution-item">
+
+            <span class="contribution-number">05</span>
+
+            <div>
+              <h3>Organisation management and approval workflows</h3>
+
+              <p>
+                Worked on organisation-related functionality,
+                including configuration for automatic organisation
+                approval and the association of organisation
+                names with alerts. These capabilities support
+                clearer organisation management and identification
+                within alert records.
+              </p>
+            </div>
+
+          </article>
+
+          <!-- CONTRIBUTION 06 -->
+          <article class="contribution-item">
+
+            <span class="contribution-number">06</span>
+
+            <div>
+              <h3>Database integration and service reliability</h3>
+
+              <p>
+                Contributed to database setup and integration,
+                including the handling of database-dependent
+                readiness checks. The health-check implementation
+                separates basic application liveness from
+                database readiness so that service status
+                can be assessed more clearly.
+              </p>
+            </div>
+
+          </article>
+
+          <!-- CONTRIBUTION 07 -->
+          <article class="contribution-item">
+
+            <span class="contribution-number">07</span>
+
+            <div>
+              <h3>Frontend integration and CORS configuration</h3>
+
+              <p>
+                Worked on Cross-Origin Resource Sharing (CORS)
+                configuration to support communication between
+                approved frontend origins and the backend API.
+                This helps establish the appropriate browser
+                access rules for application integration.
+              </p>
+            </div>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL IMPLEMENTATION -->
+    <section class="case-section engineering-section">
+      <div class="case-container">
+
+        <p class="eyebrow">05 / TECHNICAL IMPLEMENTATION</p>
+
+        <h2>Engineering the server-side application</h2>
+
+        <p class="section-intro">
+          The backend is organised around modular application
+          responsibilities, security controls and structured
+          request handling.
+        </p>
+
+        <div class="architecture-grid">
+
+          <article class="architecture-card">
+            <span class="architecture-index">01</span>
+
+            <h3>Configuration</h3>
+
+            <p>
+              Centralised configuration and application
+              settings to support consistent backend behaviour.
+            </p>
+          </article>
+
+          <article class="architecture-card">
+            <span class="architecture-index">02</span>
+
+            <h3>Middleware</h3>
+
+            <p>
+              Request processing and authentication-related
+              controls applied across backend operations.
+            </p>
+          </article>
+
+          <article class="architecture-card">
+            <span class="architecture-index">03</span>
+
+            <h3>Modules and routes</h3>
+
+            <p>
+              Organised application functionality and
+              API endpoints for handling project operations.
+            </p>
+          </article>
+
+          <article class="architecture-card">
+            <span class="architecture-index">04</span>
+
+            <h3>Shared functionality</h3>
+
+            <p>
+              Reusable backend components and shared
+              logic supporting consistency across modules.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="engineering-tags">
+          <span>Node.js</span>
+          <span>Express.js</span>
+          <span>REST APIs</span>
+          <span>JWT Authentication</span>
+          <span>Role Checks</span>
+          <span>Request Validation</span>
+          <span>CORS</span>
+          <span>Database Integration</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ENGINEERING APPROACH -->
+    <section class="case-section learning-section">
+      <div class="case-container learning-grid">
+
+        <div>
+          <p class="eyebrow">06 / ENGINEERING APPROACH</p>
+
+          <h2>Building for maintainability and controlled access</h2>
+        </div>
+
+        <div class="section-copy">
+
+          <p>
+            A key consideration in developing NigAlert's
+            backend is ensuring that application functionality
+            is organised, protected and consistent with the
+            platform's requirements.
+          </p>
+
+          <p>
+            The modular application structure supports
+            separation of responsibilities, while authentication,
+            authorisation and request validation provide
+            important controls around protected operations.
+          </p>
+
+          <p>
+            Service health and database readiness checks
+            also contribute to a clearer understanding
+            of the backend's operational state.
+          </p>
+
+          <p>
+            These engineering considerations help establish
+            a backend foundation that can evolve alongside
+            the platform's functionality.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT STATUS -->
+    <section class="case-section status-section">
+      <div class="case-container status-panel">
+
+        <div>
+          <p class="eyebrow">07 / PROJECT STATUS</p>
+
+          <h2>An ongoing collaborative project</h2>
+
+          <p>
+            NigAlert is an ongoing collaborative project. This case study
+            highlights my leadership of the backend development workstream,
+            the technical decisions I have contributed to, and the backend
+            functionality I have helped build in support of the platform's
+            objectives. The platform has not yet been publicly deployed.
+          </p>
+        </div>
+
+        <span class="status-label">
+          Ongoing
+        </span>
+
+      </div>
+    </section>
+
+    <!-- PRIVATE REPOSITORY AND CONTACT -->
+    <section
+      id="project-details"
+      class="case-cta"
+    >
+      <div class="case-container">
+
+        <p class="eyebrow">PROJECT ENQUIRIES</p>
+
+        <h2>Interested in the engineering behind NigAlert?</h2>
+
+        <p>
+          NigAlert's source code is maintained in a private
+          team repository. Further technical information
+          and project discussions are available upon request.
+        </p>
+
+        <div class="repository-notice">
+          <span class="repository-label">
+            PRIVATE TEAM REPOSITORY
+          </span>
+
+          <p>
+            Source code is not publicly accessible.
+          </p>
+        </div>
+
+        <div class="case-actions">
+
+          <a
+            href="mailto:zainabnasir952@gmail.com?subject=NigAlert%20Project%20Enquiry"
+            class="case-button primary"
+          >
+            Request project details
+          </a>
+
+          <a
+            href="/#work"
+            class="case-button secondary"
+          >
+            Back to all projects
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+  .nigalert-page {
+    --case-bg: #1c2530;
+    --case-panel: #1d3037;
+    --case-panel-light: #263b43;
+    --case-gold: #e89a55;
+    --case-gold-light: #f0ad6d;
+    --case-text: #f5f2ef;
+    --case-muted: #c0ccd0;
+    --case-border: rgba(100, 160, 160, 0.2);
+
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    color: var(--case-text);
+    background: var(--case-bg);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .nigalert-page *,
+  .nigalert-page *::before,
+  .nigalert-page *::after {
+    box-sizing: border-box;
+  }
+
+  .case-container {
+    width: min(1160px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  /* HERO */
+
+  .case-hero {
+    padding-block: 32px 80px;
+    background:
+      radial-gradient(
+        circle at 90% 25%,
+        rgba(232, 154, 85, 0.08),
+        transparent 33%
+      ),
+      var(--case-bg);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 48px;
+    color: var(--case-muted);
+    font-size: 0.76rem;
+  }
+
+  .breadcrumb a {
+    color: var(--case-muted);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--case-gold);
+  }
+
+  .breadcrumb [aria-current="page"] {
+    color: var(--case-gold);
+  }
+
+  .case-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(30px, 5vw, 68px);
+  }
+
+  .case-hero-copy {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin-bottom: 14px;
+    color: var(--case-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+  }
+
+  .case-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3rem, 6vw, 5.1rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  .case-subtitle {
+    max-width: 620px;
+    margin-block: 18px;
+    color: var(--case-gold);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    line-height: 1.4;
+  }
+
+  .case-intro {
+    max-width: 620px;
+    margin-bottom: 30px;
+    color: var(--case-muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+
+  .project-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    padding-block: 23px;
+    margin-bottom: 26px;
+    border-top: 1px solid var(--case-border);
+    border-bottom: 1px solid var(--case-border);
+  }
+
+  .project-meta div {
+    display: grid;
+    gap: 5px;
+  }
+
+  .project-meta span {
+    color: var(--case-muted);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+  }
+
+  .project-meta strong {
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* BUTTONS */
+
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .case-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 1px solid var(--case-gold);
+    border-radius: 5px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      transform 180ms ease,
+      background 180ms ease,
+      color 180ms ease;
+  }
+
+  .case-button.primary {
+    color: #17212c;
+    background: var(--case-gold);
+  }
+
+  .case-button.secondary {
+    color: var(--case-gold);
+    background: transparent;
+  }
+
+  .case-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .case-button.primary:hover {
+    background: var(--case-gold-light);
+    border-color: var(--case-gold-light);
+  }
+
+  .case-button.secondary:hover {
+    color: #17212c;
+    background: var(--case-gold-light);
+  }
+
+  .case-button:focus-visible,
+  .breadcrumb a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+
+  /* HERO IMAGE */
+
+  .case-hero-image {
+    min-width: 0;
+    padding: 12px;
+    background: var(--case-panel);
+    border: 1px solid var(--case-border);
+    border-radius: 10px;
+  }
+
+  .case-hero-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 5px;
+    object-fit: cover;
+  }
+
+  /* GENERAL SECTIONS */
+
+  .case-section {
+    padding-block: clamp(64px, 8vw, 100px);
+    background: var(--case-bg);
+  }
+
+  .overview-grid,
+  .learning-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(30px, 6vw, 90px);
+  }
+
+  .case-section h2,
+  .case-cta h2 {
+    margin: 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .section-copy {
+    max-width: 700px;
+  }
+
+  .section-copy p,
+  .section-intro,
+  .case-cta > .case-container > p:not(.eyebrow) {
+    color: var(--case-muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+
+  .section-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* CHALLENGES */
+
+  .challenge-section,
+  .engineering-section {
+    background: var(--case-panel);
+  }
+
+  .challenge-section h2,
+  .engineering-section h2 {
+    max-width: 720px;
+    margin-bottom: 20px;
+  }
+
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 35px;
+  }
+
+  .challenge-card {
+    min-width: 0;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--case-border);
+    border-radius: 8px;
+  }
+
+  .card-number,
+  .contribution-number,
+  .architecture-index {
+    display: inline-block;
+    color: var(--case-gold);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .card-number {
+    margin-bottom: 18px;
+  }
+
+  .challenge-card h3,
+  .contribution-item h3,
+  .architecture-card h3 {
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .challenge-card p,
+  .contribution-item p,
+  .architecture-card p {
+    margin-bottom: 0;
+    color: var(--case-muted);
+    font-size: 0.82rem;
+    line-height: 1.85;
+  }
+
+  .section-intro {
+    max-width: 680px;
+    margin-top: 17px;
+    margin-bottom: 35px;
+  }
+
+  /* CONTRIBUTIONS */
+
+  .contribution-list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--case-border);
+  }
+
+  .contribution-item {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--case-border);
+  }
+
+  .contribution-number {
+    margin: 0;
+  }
+
+  .contribution-item h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+  }
+
+  .contribution-item p {
+    max-width: 800px;
+  }
+
+  /* ARCHITECTURE */
+
+  .architecture-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-block: 35px;
+  }
+
+  .architecture-card {
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--case-border);
+    border-radius: 8px;
+  }
+
+  .architecture-index {
+    margin-bottom: 16px;
+  }
+
+  .engineering-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 25px;
+  }
+
+  .engineering-tags span {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    color: var(--case-muted);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--case-border);
+    border-radius: 5px;
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  /* LEARNING */
+
+  .learning-section {
+    background: var(--case-bg);
+  }
+
+  /* PROJECT STATUS */
+
+  .status-section {
+    padding-top: 0;
+    background: var(--case-bg);
+  }
+
+  .status-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: clamp(25px, 5vw, 45px);
+    background: var(--case-panel);
+    border: 1px solid var(--case-border);
+    border-radius: 9px;
+  }
+
+  .status-panel h2 {
+    margin-bottom: 14px;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .status-panel p:not(.eyebrow) {
+    max-width: 750px;
+    margin-bottom: 0;
+    color: var(--case-muted);
+    font-size: 0.85rem;
+    line-height: 1.85;
+  }
+
+  .status-label {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    color: var(--case-gold);
+    background: rgba(232, 154, 85, 0.09);
+    border: 1px solid rgba(232, 154, 85, 0.35);
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  /* PRIVATE REPOSITORY NOTICE */
+
+  .case-cta {
+    padding-block: clamp(65px, 8vw, 100px);
+    background: #17252e;
+    text-align: center;
+  }
+
+  .case-cta h2 {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .case-cta > .case-container > p:not(.eyebrow) {
+    max-width: 620px;
+    margin: 18px auto 25px;
+  }
+
+  .repository-notice {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 28px;
+    padding: 15px 22px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--case-border);
+    border-radius: 6px;
+  }
+
+  .repository-label {
+    color: var(--case-gold);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .repository-notice p {
+    margin: 7px 0 0;
+    color: var(--case-muted);
+    font-size: 0.78rem;
+  }
+
+  .case-cta .case-actions {
+    justify-content: center;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 850px) {
+    .case-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-hero-image {
+      max-width: 700px;
+    }
+
+    .overview-grid,
+    .learning-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 650px) {
+    .case-container {
+      width: min(100% - 36px, 540px);
+    }
+
+    .case-hero {
+      padding-top: 24px;
+      padding-bottom: 58px;
+    }
+
+    .breadcrumb {
+      margin-bottom: 34px;
+      font-size: 0.7rem;
+    }
+
+    .project-meta {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 15px;
+    }
+
+    .case-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .case-button {
+      width: 100%;
+    }
+
+    .challenge-grid,
+    .architecture-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contribution-item {
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .status-panel {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .case-cta .case-actions {
+      width: 100%;
+    }
+  }
+
+  /* REDUCED MOTION */
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-button,
+    .breadcrumb a {
+      transition: none;
+    }
+  }
+</style>
