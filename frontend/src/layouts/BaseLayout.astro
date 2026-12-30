@@ -5,25 +5,29 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  canonicalUrl?: string;
+  socialImage?: string;
 }
 
 const siteUrl = 'https://asabe-nasir-portfolio.onrender.com';
-const canonicalUrl = `${siteUrl}/`;
 const profileImage = `${siteUrl}/images/asabe-cutout.webp`;
 
 const {
   title = 'Asabe Nasir | Backend Engineer & Software Developer',
   description = 'Asabe Nasir is a backend engineer and software developer building secure APIs, database-driven applications and practical digital solutions for organisations.',
+  canonicalUrl = `${siteUrl}${Astro.url.pathname}`,
+  socialImage = profileImage,
 } = Astro.props;
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Asabe Nasir',
-  url: canonicalUrl,
+  url: `${siteUrl}/`,
   image: profileImage,
   jobTitle: 'Backend Engineer and Software Developer',
-  description,
+  description:
+    'Backend engineer and software developer focused on APIs, authentication, database-driven applications and business solutions.',
   sameAs: [
     'https://github.com/Asabenasir',
     'https://ng.linkedin.com/in/asabe-nasir',
@@ -70,15 +74,15 @@ const personSchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={profileImage} />
-    <meta property="og:image:alt" content="Portrait of Asabe Nasir" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="Asabe Nasir portfolio project" />
 
     <!-- X / Twitter sharing -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={profileImage} />
-    <meta name="twitter:image:alt" content="Portrait of Asabe Nasir" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="Asabe Nasir portfolio project" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
